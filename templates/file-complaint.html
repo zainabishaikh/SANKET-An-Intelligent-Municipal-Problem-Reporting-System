@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#16A34A">
+    <title>SANKET – File a Complaint (Step 1 of 4)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #16A34A;
+            --green-hover: #15803D;
+            --green-dark: #14532D;
+            --green-light: #DCFCE7;
+            --green-tint: #F0FDF4;
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-subtle: #64748B;
+            --border-soft: #E2E8F0;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --danger-border: #FECACA;
+            --shadow-sm: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+            --shadow-card: 0 18px 40px -14px rgba(20, 83, 45, 0.12), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 10% 8%, rgba(220, 252, 231, 0.78) 0%, transparent 40%),
+                radial-gradient(circle at 90% 92%, rgba(22, 163, 74, 0.08) 0%, transparent 38%);
+        }
+
+        .page-wrap {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        /* Top Bar consistent with Citizen Home */
+        .top-nav {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .logo-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--green-light);
+            border: 1px solid #BBF7D0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--green-dark);
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--green-primary);
+            margin-top: 2px;
+        }
+
+        .home-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--border-soft);
+            background: #F8FAFC;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .home-link-btn:hover {
+            background: var(--green-tint);
+            border-color: #86EFAC;
+            color: var(--green-dark);
+        }
+
+        /* Main Complaint Card */
+        .complaint-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid rgba(22, 163, 74, 0.14);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        /* Header + Step Progress */
+        .card-header-band {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-primary) 100%);
+            padding: 24px 24px 22px;
+            color: #FFFFFF;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .progress-track {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .progress-segment {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .progress-segment.active {
+            background: #86EFAC;
+        }
+
+        .card-header-band h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .header-subtitle {
+            margin-top: 6px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--green-light);
+            line-height: 1.45;
+        }
+
+        .header-supporting {
+            margin-top: 4px;
+            font-size: 0.83rem;
+            color: rgba(240, 253, 244, 0.9);
+            line-height: 1.45;
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 24px;
+        }
+
+        /* Problem Input Section */
+        .field-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 9px;
+        }
+
+        .field-label {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .clear-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border-radius: 10px;
+            border: 1px solid var(--border-soft);
+            background: #F8FAFC;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+        }
+
+        .clear-btn:hover:not(:disabled) {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        .clear-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .problem-textarea {
+            width: 100%;
+            min-height: 170px;
+            padding: 16px;
+            border-radius: 16px;
+            border: 1.8px solid var(--border-soft);
+            background: #F8FAFC;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.6;
+            color: var(--text-main);
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .problem-textarea::placeholder {
+            color: #94A3B8;
+            font-weight: 400;
+        }
+
+        .problem-textarea:focus {
+            background: #FFFFFF;
+            border-color: var(--green-primary);
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+        }
+
+        .problem-textarea.is-invalid {
+            border-color: var(--danger);
+            background: #FFFBFB;
+        }
+
+        .counter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .char-counter {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-subtle);
+        }
+
+        .min-status-pill {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #F1F5F9;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .min-status-pill.valid {
+            background: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .validation-msg {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 13px;
+            border-radius: 12px;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger);
+            font-size: 0.82rem;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        .validation-msg.visible {
+            display: block;
+        }
+
+        /* Helpful Suggestions */
+        .suggestions-block {
+            margin-top: 22px;
+        }
+
+        .suggestions-title {
+            font-size: 0.83rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .suggestions-hint {
+            font-size: 0.78rem;
+            color: var(--text-subtle);
+            margin-bottom: 11px;
+        }
+
+        .chips-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .suggestion-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1.5px solid #BBF7D0;
+            background: var(--green-tint);
+            color: var(--green-dark);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+        }
+
+        .suggestion-chip:hover {
+            background: var(--green-light);
+            border-color: var(--green-primary);
+            transform: translateY(-1px);
+        }
+
+        .suggestion-chip.selected {
+            background: var(--green-primary);
+            border-color: var(--green-primary);
+            color: #FFFFFF;
+        }
+
+        /* NLP Processing Preview */
+        .nlp-preview-card {
+            margin-top: 24px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: var(--green-tint);
+            border: 1px solid #BBF7D0;
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .nlp-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .nlp-preview-card h2 {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-bottom: 4px;
+        }
+
+        .nlp-preview-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Bottom Action Buttons */
+        .actions-footer {
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .btn-cancel {
+            height: 50px;
+            padding: 0 22px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-soft);
+            background: #FFFFFF;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #F1F5F9;
+            color: var(--text-main);
+        }
+
+        .btn-next {
+            flex: 1;
+            max-width: 240px;
+            height: 50px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-hover) 100%);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 20px -6px rgba(22, 163, 74, 0.36);
+            transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-next:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--green-hover) 0%, var(--green-dark) 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn-next:disabled {
+            background: #CBD5E1;
+            color: #64748B;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 560px) {
+            .page-wrap { padding: 14px 12px 28px; }
+            .card-header-band { padding: 20px 18px; }
+            .card-header-band h1 { font-size: 1.38rem; }
+            .card-body { padding: 18px; }
+            .actions-footer { flex-direction: column-reverse; }
+            .btn-cancel, .btn-next { width: 100%; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <!-- Top Header -->
+        <header class="top-nav">
+            <div class="brand-cluster">
+                <div class="logo-badge" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 3C11.925 3 7 7.82 7 13.765C7 21.15 16.58 31.42 17.34 32.22C17.7 32.6 18.3 32.6 18.66 32.22C19.42 31.42 29 21.15 29 13.765C29 7.82 24.075 3 18 3Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+                        <path d="M12.5 21V13.5L16.2 11.2V21H12.5Z" fill="#14532D"/>
+                        <path d="M16.2 21V9.5L20 11.5V21H16.2Z" fill="#16A34A"/>
+                        <path d="M20 21V14.2L23.5 14.2V21H20Z" fill="#14532D"/>
+                        <rect x="11" y="20.6" width="14" height="1.8" rx="0.9" fill="#14532D"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">SANKET</div>
+                    <div class="brand-sub">Your City, Your Voice.</div>
+                </div>
+            </div>
+
+            <a href="index.html" class="home-link-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Citizen Home</span>
+            </a>
+        </header>
+
+        <!-- Main Step 1 Card -->
+        <main class="complaint-card">
+            <div class="card-header-band">
+                <div class="step-badge">Step 1 of 4 &ndash; Describe Your Problem</div>
+                <div class="progress-track" aria-hidden="true">
+                    <div class="progress-segment active"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                </div>
+                <h1>File a Complaint</h1>
+                <p class="header-subtitle">Tell us what problem you are facing in your area. Describe it in your own words.</p>
+                <p class="header-supporting">You don't need technical or official terms. Just explain the issue naturally.</p>
+            </div>
+
+            <div class="card-body">
+                <!-- Problem Description Textarea -->
+                <div class="field-top">
+                    <label for="problem-description" class="field-label">Describe Your Problem</label>
+                    <button type="button" id="btn-clear-text" class="clear-btn" disabled>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        <span>Clear</span>
+                    </button>
+                </div>
+
+                <textarea
+                    id="problem-description"
+                    class="problem-textarea"
+                    maxlength="1000"
+                    placeholder="Example: There is a large pothole near the main road in front of my house. It is causing difficulty for vehicles and could lead to accidents."
+                    aria-describedby="char-counter desc-error"
+                    required
+                ></textarea>
+
+                <div class="counter-row">
+                    <span id="char-counter" class="char-counter">0 / 1000 characters</span>
+                    <span id="min-status-pill" class="min-status-pill">Minimum 20 characters required</span>
+                </div>
+
+                <div id="desc-error" class="validation-msg" role="alert"></div>
+
+                <!-- Helpful Suggestion Chips -->
+                <div class="suggestions-block">
+                    <div class="suggestions-title">Need help starting? Choose a common issue:</div>
+                    <div class="suggestions-hint">Tap a suggestion to insert a starter sentence you can edit freely.</div>
+                    <div class="chips-grid" id="suggestion-chips">
+                        <button type="button" class="suggestion-chip" data-template="There is severe road damage with large potholes causing difficulty for vehicles near ">Road damage / Potholes</button>
+                        <button type="button" class="suggestion-chip" data-template="A drinking water pipeline is leaking continuously and wasting water on the road near ">Water leakage</button>
+                        <button type="button" class="suggestion-chip" data-template="The drainage line is blocked and dirty water is overflowing onto the street near ">Drainage overflow</button>
+                        <button type="button" class="suggestion-chip" data-template="Garbage has accumulated and has not been collected for several days near ">Garbage accumulation</button>
+                        <button type="button" class="suggestion-chip" data-template="The streetlight in our area is not working, leaving the road dark at night near ">Streetlight not working</button>
+                        <button type="button" class="suggestion-chip" data-template="There is an urgent municipal maintenance problem in our neighborhood near ">Other municipal problems</button>
+                    </div>
+                </div>
+
+                <!-- NLP Processing Preview -->
+                <section class="nlp-preview-card" aria-label="How SANKET understands your complaint">
+                    <div class="nlp-icon-box" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>How SANKET understands your complaint</h2>
+                        <p>Your description will be analysed using SANKET's rule-based language processing system to identify the problem category, severity, and appropriate municipal department.</p>
+                    </div>
+                </section>
+
+                <!-- Navigation Buttons -->
+                <div class="actions-footer">
+                    <a href="index.html" id="btn-cancel" class="btn-cancel">Cancel</a>
+                    <button type="button" id="btn-next" class="btn-next" disabled>
+                        <span>Next</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const MIN_CHARS = 20;
+            const MAX_CHARS = 1000;
+            const DRAFT_KEY = "sanket_complaint_draft";
+
+            const textarea = document.getElementById("problem-description");
+            const charCounter = document.getElementById("char-counter");
+            const minPill = document.getElementById("min-status-pill");
+            const errorBox = document.getElementById("desc-error");
+            const clearBtn = document.getElementById("btn-clear-text");
+            const nextBtn = document.getElementById("btn-next");
+            const cancelBtn = document.getElementById("btn-cancel");
+            const chips = Array.from(document.querySelectorAll(".suggestion-chip"));
+
+            let hasInteracted = false;
+
+            // Verify authenticated Citizen session before permitting access
+            async function ensureCitizenSession() {
+                try {
+                    const res = await fetch("/api/citizen/me");
+                    if (!res.ok) {
+                        window.location.href = "/login";
+                        return;
+                    }
+                    const data = await res.json();
+                    if (!data.user || data.user.role !== "Citizen") {
+                        window.location.href = "/login";
+                    }
+                } catch (_) {
+                    window.location.href = "/login";
+                }
+            }
+
+            function readDraft() {
+                try {
+                    const raw = sessionStorage.getItem(DRAFT_KEY);
+                    return raw ? JSON.parse(raw) : {};
+                } catch (_) {
+                    return {};
+                }
+            }
+
+            function saveDraftDescription(text) {
+                const draft = readDraft();
+                draft.raw_text = text;
+                draft.step = 1;
+                draft.updated_at = new Date().toISOString();
+                sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+            }
+
+            function validateDescription(showFeedback) {
+                const rawLen = textarea.value.length;
+                const trimmed = textarea.value.trim();
+                const trimmedLen = trimmed.length;
+
+                charCounter.textContent = `${rawLen} / ${MAX_CHARS} characters`;
+                clearBtn.disabled = rawLen === 0;
+
+                if (trimmedLen >= MIN_CHARS && trimmedLen <= MAX_CHARS) {
+                    minPill.textContent = "Ready for Step 2";
+                    minPill.classList.add("valid");
+                    textarea.classList.remove("is-invalid");
+                    errorBox.textContent = "";
+                    errorBox.classList.remove("visible");
+                    nextBtn.disabled = false;
+                    return true;
+                }
+
+                minPill.classList.remove("valid");
+                nextBtn.disabled = true;
+
+                if (trimmedLen === 0) {
+                    minPill.textContent = `Minimum ${MIN_CHARS} characters required`;
+                    if (showFeedback) {
+                        textarea.classList.add("is-invalid");
+                        errorBox.textContent = "Please describe the problem you are facing before continuing.";
+                        errorBox.classList.add("visible");
+                    } else {
+                        textarea.classList.remove("is-invalid");
+                        errorBox.classList.remove("visible");
+                    }
+                    return false;
+                }
+
+                const needed = MIN_CHARS - trimmedLen;
+                minPill.textContent = `${needed} more character${needed === 1 ? "" : "s"} needed`;
+                if (showFeedback) {
+                    textarea.classList.add("is-invalid");
+                    errorBox.textContent = `Please add a little more detail (${needed} more character${needed === 1 ? "" : "s"} required so officials can understand the issue).`;
+                    errorBox.classList.add("visible");
+                } else {
+                    textarea.classList.remove("is-invalid");
+                    errorBox.classList.remove("visible");
+                }
+                return false;
+            }
+
+            // Restore previously entered draft if citizen navigated back
+            const existingDraft = readDraft();
+            if (existingDraft && typeof existingDraft.raw_text === "string" && existingDraft.raw_text.length > 0) {
+                textarea.value = existingDraft.raw_text.slice(0, MAX_CHARS);
+            }
+            validateDescription(false);
+
+            textarea.addEventListener("input", function () {
+                if (textarea.value.length > MAX_CHARS) {
+                    textarea.value = textarea.value.slice(0, MAX_CHARS);
+                }
+                saveDraftDescription(textarea.value);
+                validateDescription(hasInteracted);
+            });
+
+            textarea.addEventListener("blur", function () {
+                if (textarea.value.length > 0) {
+                    hasInteracted = true;
+                    validateDescription(true);
+                }
+            });
+
+            clearBtn.addEventListener("click", function () {
+                textarea.value = "";
+                hasInteracted = false;
+                chips.forEach(function (c) { c.classList.remove("selected"); });
+                saveDraftDescription("");
+                validateDescription(false);
+                textarea.focus();
+            });
+
+            chips.forEach(function (chip) {
+                chip.addEventListener("click", function () {
+                    const starter = chip.getAttribute("data-template") || "";
+                    chips.forEach(function (c) { c.classList.remove("selected"); });
+                    chip.classList.add("selected");
+
+                    textarea.value = starter.slice(0, MAX_CHARS);
+                    hasInteracted = false;
+                    saveDraftDescription(textarea.value);
+                    validateDescription(false);
+                    textarea.focus();
+                    textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+                });
+            });
+
+            cancelBtn.addEventListener("click", function () {
+                sessionStorage.removeItem(DRAFT_KEY);
+            });
+
+            nextBtn.addEventListener("click", function () {
+                hasInteracted = true;
+                if (!validateDescription(true)) {
+                    textarea.focus();
+                    return;
+                }
+                saveDraftDescription(textarea.value.trim());
+                window.location.href = "file-complaint-step2.html";
+            });
+
+            ensureCitizenSession();
+        })();
+    </script>
+</body>
+</html>

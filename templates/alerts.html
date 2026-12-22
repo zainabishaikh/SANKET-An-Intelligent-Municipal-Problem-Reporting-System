@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#14532D">
+    <title>SANKET – Alerts &amp; Notifications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #F8FAFC;
+            color: #0F172A;
+        }
+        .page-wrap { max-width: 920px; margin: 0 auto; padding: 18px 16px 44px; }
+        .top-nav {
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px;
+            padding: 14px 18px; display: flex; align-items: center;
+            justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+        }
+        .brand-cluster { display: flex; align-items: center; gap: 10px; }
+        .logo-badge {
+            width: 40px; height: 40px; border-radius: 12px; background: #DCFCE7;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-title { font-size: 1.02rem; font-weight: 800; color: #14532D; }
+        .brand-sub { font-size: 0.72rem; color: #64748B; font-weight: 600; }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-btn {
+            height: 38px; padding: 0 14px; border-radius: 11px; border: 1px solid #E2E8F0;
+            background: #FFFFFF; color: #0F172A; text-decoration: none; font-size: 0.8rem;
+            font-weight: 700; display: inline-flex; align-items: center; cursor: pointer;
+        }
+        .nav-btn.primary { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+        .nav-btn.primary:hover { background: #14532D; }
+        .hero {
+            background: linear-gradient(135deg, #0B3B21 0%, #14532D 60%, #16A34A 100%);
+            color: #FFFFFF; border-radius: 20px; padding: 20px 22px; margin-bottom: 18px;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+        }
+        .hero h1 { font-size: 1.35rem; font-weight: 800; }
+        .hero p { font-size: 0.84rem; color: #DCFCE7; margin-top: 3px; }
+        .toolbar {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            flex-wrap: wrap; margin-bottom: 14px;
+        }
+        .tab-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 7px 13px; border-radius: 999px; border: 1px solid #CBD5E1;
+            background: #FFFFFF; font-family: inherit; font-size: 0.78rem; font-weight: 700;
+            color: #475569; cursor: pointer;
+        }
+        .tab-btn.active { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+        .alerts-stack { display: grid; gap: 12px; }
+        .alert-card {
+            background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 16px;
+            padding: 16px; display: grid; gap: 8px;
+        }
+        .alert-card.unread { border-color: #86EFAC; background: #F0FDF4; }
+        .alert-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .alert-title { font-size: 0.94rem; font-weight: 800; color: #14532D; }
+        .pill {
+            padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+        }
+        .pill-new { background: #16A34A; color: #FFFFFF; }
+        .pill-seen { background: #DCFCE7; color: #14532D; }
+        .pill-read { background: #E2E8F0; color: #475569; }
+        .alert-msg { font-size: 0.84rem; color: #334155; line-height: 1.5; }
+        .alert-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.75rem; color: #64748B; }
+        .empty-state {
+            text-align: center; padding: 30px; background: #FFFFFF;
+            border: 1.5px dashed #CBD5E1; border-radius: 16px; color: #64748B; font-size: 0.86rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <header class="top-nav">
+            <div class="brand-cluster">
+                <div class="logo-badge" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+                        <path d="M18 3C11.925 3 7 7.82 7 13.765C7 21.15 16.58 31.42 17.34 32.22C17.7 32.6 18.3 32.6 18.66 32.22C19.42 31.42 29 21.15 29 13.765C29 7.82 24.075 3 18 3Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">SANKET</div>
+                    <div class="brand-sub">Citizen Alerts &amp; Notifications</div>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-btn">Citizen Home</a>
+                <a href="track.html" class="nav-btn primary">Track Complaints</a>
+                <button type="button" id="btn-logout" class="nav-btn">Logout</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div>
+                <h1>Alerts &amp; SEEN Notifications</h1>
+                <p>Instant alerts whenever your complaint is registered, viewed (SEEN) by an officer, or updated.</p>
+            </div>
+            <span id="unread-summary-pill" class="pill pill-seen" style="font-size:0.78rem;">0 Unread</span>
+        </section>
+
+        <div class="toolbar">
+            <div class="tab-group">
+                <button type="button" class="tab-btn active" data-filter="all">All Alerts</button>
+                <button type="button" class="tab-btn" data-filter="unread">Unread</button>
+                <button type="button" class="tab-btn" data-filter="seen_alert">SEEN Alerts</button>
+            </div>
+            <button type="button" id="btn-mark-all-read" class="nav-btn">Mark All as Read</button>
+        </div>
+
+        <main id="alerts-list" class="alerts-stack">
+            <div class="empty-state">Loading your alerts...</div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            let notifications = [];
+            let activeFilter = "all";
+
+            function esc(val) {
+                return String(val == null ? "" : val)
+                    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+            }
+
+            function renderAlerts() {
+                const container = document.getElementById("alerts-list");
+                const filtered = notifications.filter(function (n) {
+                    if (activeFilter === "unread") return !n.is_read;
+                    if (activeFilter === "seen_alert") return n.type === "seen_alert";
+                    return true;
+                });
+
+                const unreadCount = notifications.filter(function (n) { return !n.is_read; }).length;
+                document.getElementById("unread-summary-pill").textContent = `${unreadCount} Unread`;
+
+                if (!filtered.length) {
+                    container.innerHTML = `<div class="empty-state">No alerts match this filter yet.</div>`;
+                    return;
+                }
+
+                container.innerHTML = filtered.map(function (n) {
+                    const typeBadge = n.type === "seen_alert"
+                        ? `<span class="pill pill-seen">Officer SEEN</span>`
+                        : `<span class="pill pill-read">Status Update</span>`;
+                    const readBadge = !n.is_read ? `<span class="pill pill-new">New</span>` : "";
+                    const trackLink = n.ticket_number
+                        ? `<a href="track.html?ticket=${encodeURIComponent(n.ticket_number)}" class="nav-btn primary" style="height:32px; font-size:0.74rem;">Track ${esc(n.ticket_number)}</a>`
+                        : "";
+                    const markBtn = !n.is_read
+                        ? `<button type="button" class="nav-btn btn-mark-one" data-id="${esc(n.id)}" style="height:32px; font-size:0.74rem;">Mark Read</button>`
+                        : "";
+
+                    return `
+                        <article class="alert-card ${!n.is_read ? "unread" : ""}">
+                            <div class="alert-head">
+                                <span class="alert-title">${esc(n.title)}</span>
+                                <div style="display:flex; gap:6px; align-items:center;">${readBadge}${typeBadge}</div>
+                            </div>
+                            <p class="alert-msg">${esc(n.message)}</p>
+                            <div class="alert-foot">
+                                <span>${esc(n.created_at || "")}</span>
+                                <div style="display:flex; gap:8px; align-items:center;">${markBtn}${trackLink}</div>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            }
+
+            async function loadAlerts() {
+                const res = await fetch("/api/citizen/notifications", { credentials: "same-origin" });
+                if (res.status === 401 || res.status === 403) {
+                    window.location.href = "/login";
+                    return;
+                }
+                if (!res.ok) return;
+                const data = await res.json();
+                notifications = data.notifications || [];
+                renderAlerts();
+            }
+
+            async function markRead(id) {
+                await fetch("/api/citizen/notifications/read", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "same-origin",
+                    body: JSON.stringify({ notification_id: id })
+                });
+                await loadAlerts();
+            }
+
+            document.querySelector(".tab-group").addEventListener("click", function (ev) {
+                const btn = ev.target.closest(".tab-btn");
+                if (!btn) return;
+                activeFilter = btn.getAttribute("data-filter") || "all";
+                document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+                btn.classList.add("active");
+                renderAlerts();
+            });
+
+            document.getElementById("alerts-list").addEventListener("click", function (ev) {
+                const btn = ev.target.closest(".btn-mark-one");
+                if (!btn) return;
+                markRead(Number(btn.getAttribute("data-id")));
+            });
+
+            document.getElementById("btn-mark-all-read").addEventListener("click", function () {
+                markRead(null);
+            });
+
+            document.getElementById("btn-logout").addEventListener("click", async function () {
+                await fetch("/api/logout", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ role: "Citizen" })
+                });
+                sessionStorage.removeItem("sanket_citizen_user");
+                localStorage.removeItem("sanket_citizen_user");
+                window.location.href = "/";
+            });
+
+            loadAlerts();
+        })();
+    </script>
+</body>
+</html>

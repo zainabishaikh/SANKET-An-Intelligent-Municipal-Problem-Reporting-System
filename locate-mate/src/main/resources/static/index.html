@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locate Mate — Personal Asset Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">LM</div>
+            <div>
+                <h1>Locate Mate</h1>
+                <p>Personal Asset Tracker</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <button class="nav-item active" data-view="dashboard">
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-view="assets">
+                <span>Assets &amp; Docs</span>
+                <span class="nav-badge" id="nav-asset-count">0</span>
+            </button>
+            <button class="nav-item" data-view="locations">
+                <span>Locations Tree</span>
+                <span class="nav-badge" id="nav-location-count">0</span>
+            </button>
+            <button class="nav-item" data-view="history">
+                <span>Location History</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-actions">
+            <button class="btn btn-primary btn-block" id="btn-new-asset">+ Add Asset</button>
+            <button class="btn btn-secondary btn-block" id="btn-new-location">+ Add Location</button>
+            <a class="btn btn-ghost btn-block" href="/api/assets/export/csv" download>Export CSV</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2 id="view-title">Dashboard</h2>
+                <p class="subtitle" id="view-subtitle">Overview of your personal documents, assets, and physical storage locations</p>
+            </div>
+            <div class="topbar-search">
+                <input type="search" id="global-search" placeholder="Quick search item, serial, tag, or location...">
+            </div>
+        </header>
+
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="view active">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-label">Total Assets</span>
+                    <strong class="kpi-value" id="kpi-total">0</strong>
+                    <span class="kpi-sub" id="kpi-locations-sub">0 storage locations</span>
+                </div>
+                <div class="kpi-card kpi-stored">
+                    <span class="kpi-label">Stored Safely</span>
+                    <strong class="kpi-value" id="kpi-stored">0</strong>
+                    <span class="kpi-sub">In assigned places</span>
+                </div>
+                <div class="kpi-card kpi-inuse">
+                    <span class="kpi-label">In Use</span>
+                    <strong class="kpi-value" id="kpi-inuse">0</strong>
+                    <span class="kpi-sub">Currently carried / active</span>
+                </div>
+                <div class="kpi-card kpi-lent">
+                    <span class="kpi-label">Lent Out</span>
+                    <strong class="kpi-value" id="kpi-lent">0</strong>
+                    <span class="kpi-sub" id="kpi-overdue-sub">0 overdue</span>
+                </div>
+                <div class="kpi-card kpi-alert">
+                    <span class="kpi-label">Needs Attention</span>
+                    <strong class="kpi-value" id="kpi-attention">0</strong>
+                    <span class="kpi-sub" id="kpi-attention-sub">Expiring soon or missing</span>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Alerts &amp; Reminders</h3>
+                        <span class="muted">Expiring within 60 days &amp; overdue returns</span>
+                    </div>
+                    <div id="dashboard-alerts" class="stack-list"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Assets by Category</h3>
+                        <span class="muted">Inventory distribution</span>
+                    </div>
+                    <div id="dashboard-categories" class="category-bars"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Recent Location &amp; Inventory Logs</h3>
+                    <button class="btn btn-sm btn-ghost" id="btn-see-all-history">View Full Log</button>
+                </div>
+                <div id="dashboard-recent-history" class="timeline"></div>
+            </div>
+        </section>
+
+        <!-- Assets View -->
+        <section id="view-assets" class="view">
+            <div class="card filters-bar">
+                <input type="search" id="filter-search" placeholder="Search name, doc #, tags, notes, borrower...">
+                <select id="filter-category">
+                    <option value="">All Categories</option>
+                    <option value="DOCUMENT">Document</option>
+                    <option value="ELECTRONICS">Electronics</option>
+                    <option value="KEYS">Keys</option>
+                    <option value="VALUABLES">Valuables</option>
+                    <option value="FINANCIAL">Financial</option>
+                    <option value="MEDICAL">Medical</option>
+                    <option value="OTHER">Other</option>
+                </select>
+                <select id="filter-status">
+                    <option value="">All Statuses</option>
+                    <option value="STORED">Stored</option>
+                    <option value="IN_USE">In Use</option>
+                    <option value="LENT_OUT">Lent Out</option>
+                    <option value="MISSING">Missing</option>
+                </select>
+                <select id="filter-location">
+                    <option value="">All Locations</option>
+                </select>
+                <label class="checkbox-inline">
+                    <input type="checkbox" id="filter-expiring">
+                    <span>Expiring ≤ 60d</span>
+                </label>
+                <button class="btn btn-ghost btn-sm" id="btn-reset-filters">Reset</button>
+            </div>
+
+            <div class="card table-card">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Asset / Document</th>
+                            <th>Category</th>
+                            <th>Current Location</th>
+                            <th>Status</th>
+                            <th>Expiry / Due</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="assets-table-body"></tbody>
+                    </table>
+                </div>
+                <div id="assets-empty" class="empty-state hidden">
+                    No matching assets found. Try clearing filters or add a new asset.
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations View -->
+        <section id="view-locations" class="view">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Physical Storage Hierarchy</h3>
+                    <button class="btn btn-sm btn-primary" id="btn-add-root-location">+ Add Root Location</button>
+                </div>
+                <div id="locations-tree" class="location-tree"></div>
+                <div id="locations-empty" class="empty-state hidden">
+                    No storage locations yet. Add a building, room, desk, or folder to get started.
+                </div>
+            </div>
+        </section>
+
+        <!-- History View -->
+        <section id="view-history" class="view">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Complete Movement &amp; Inventory Audit Log</h3>
+                    <button class="btn btn-sm btn-secondary" id="btn-refresh-history">Refresh</button>
+                </div>
+                <div id="full-history-list" class="timeline"></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Asset Modal -->
+<div class="modal-backdrop hidden" id="modal-asset">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modal-asset-title">Add Asset</h3>
+            <button class="icon-btn" data-close="modal-asset">&times;</button>
+        </div>
+        <form id="form-asset" class="modal-body">
+            <input type="hidden" id="asset-id">
+            <div class="form-grid">
+                <div class="form-group span-2">
+                    <label for="asset-name">Item / Document Name *</label>
+                    <input type="text" id="asset-name" required maxlength="160" placeholder="e.g. Indian Passport, House Spare Keys">
+                </div>
+                <div class="form-group">
+                    <label for="asset-category">Category</label>
+                    <select id="asset-category">
+                        <option value="DOCUMENT">Document</option>
+                        <option value="ELECTRONICS">Electronics</option>
+                        <option value="KEYS">Keys</option>
+                        <option value="VALUABLES">Valuables</option>
+                        <option value="FINANCIAL">Financial</option>
+                        <option value="MEDICAL">Medical</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="asset-status">Status</label>
+                    <select id="asset-status">
+                        <option value="STORED">Stored</option>
+                        <option value="IN_USE">In Use</option>
+                        <option value="MISSING">Missing</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="asset-serial">Serial / Document Number</label>
+                    <input type="text" id="asset-serial" maxlength="120" placeholder="Optional ID or policy #">
+                </div>
+                <div class="form-group">
+                    <label for="asset-location">Physical Storage Location</label>
+                    <select id="asset-location">
+                        <option value="">Unassigned</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="asset-issue-date">Purchase / Issue Date</label>
+                    <input type="date" id="asset-issue-date">
+                </div>
+                <div class="form-group">
+                    <label for="asset-expiry-date">Expiry / Renewal Date</label>
+                    <input type="date" id="asset-expiry-date">
+                </div>
+                <div class="form-group">
+                    <label for="asset-value">Estimated Value</label>
+                    <input type="number" id="asset-value" step="0.01" min="0" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="asset-tags">Tags (comma-separated)</label>
+                    <input type="text" id="asset-tags" maxlength="300" placeholder="travel, urgent, original">
+                </div>
+                <div class="form-group span-2">
+                    <label for="asset-notes">Notes</label>
+                    <textarea id="asset-notes" rows="3" placeholder="Storage tips, accessories included, etc."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" data-close="modal-asset">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Asset</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Move Asset Modal -->
+<div class="modal-backdrop hidden" id="modal-move">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h3>Move Asset Location</h3>
+            <button class="icon-btn" data-close="modal-move">&times;</button>
+        </div>
+        <form id="form-move" class="modal-body">
+            <input type="hidden" id="move-asset-id">
+            <p class="modal-context">Moving: <strong id="move-asset-name"></strong></p>
+            <div class="form-group">
+                <label for="move-location">Destination Location *</label>
+                <select id="move-location" required></select>
+            </div>
+            <div class="form-group">
+                <label for="move-status">New Status</label>
+                <select id="move-status">
+                    <option value="STORED">Stored</option>
+                    <option value="IN_USE">In Use</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="move-note">Movement Note</label>
+                <input type="text" id="move-note" maxlength="500" placeholder="e.g. Packed for upcoming trip">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" data-close="modal-move">Cancel</button>
+                <button type="submit" class="btn btn-primary">Confirm Move</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Lend Asset Modal -->
+<div class="modal-backdrop hidden" id="modal-lend">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h3>Lend Out Asset</h3>
+            <button class="icon-btn" data-close="modal-lend">&times;</button>
+        </div>
+        <form id="form-lend" class="modal-body">
+            <input type="hidden" id="lend-asset-id">
+            <p class="modal-context">Lending: <strong id="lend-asset-name"></strong></p>
+            <div class="form-group">
+                <label for="lend-borrower">Borrower Name *</label>
+                <input type="text" id="lend-borrower" required maxlength="120" placeholder="Full name">
+            </div>
+            <div class="form-group">
+                <label for="lend-contact">Contact Info</label>
+                <input type="text" id="lend-contact" maxlength="120" placeholder="Phone or email">
+            </div>
+            <div class="form-group">
+                <label for="lend-return-date">Expected Return Date</label>
+                <input type="date" id="lend-return-date">
+            </div>
+            <div class="form-group">
+                <label for="lend-note">Note</label>
+                <input type="text" id="lend-note" maxlength="500" placeholder="Reason or condition">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" data-close="modal-lend">Cancel</button>
+                <button type="submit" class="btn btn-primary">Record Loan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Return Asset Modal -->
+<div class="modal-backdrop hidden" id="modal-return">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h3>Return Lent Asset</h3>
+            <button class="icon-btn" data-close="modal-return">&times;</button>
+        </div>
+        <form id="form-return" class="modal-body">
+            <input type="hidden" id="return-asset-id">
+            <p class="modal-context">Returning: <strong id="return-asset-name"></strong></p>
+            <div class="form-group">
+                <label for="return-location">Place Back In Location</label>
+                <select id="return-location"></select>
+            </div>
+            <div class="form-group">
+                <label for="return-note">Return Note</label>
+                <input type="text" id="return-note" maxlength="500" placeholder="Checked condition on return">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" data-close="modal-return">Cancel</button>
+                <button type="submit" class="btn btn-primary">Mark Returned</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Location Modal -->
+<div class="modal-backdrop hidden" id="modal-location">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h3 id="modal-location-title">Add Location</h3>
+            <button class="icon-btn" data-close="modal-location">&times;</button>
+        </div>
+        <form id="form-location" class="modal-body">
+            <input type="hidden" id="location-id">
+            <div class="form-group">
+                <label for="location-name">Location Name *</label>
+                <input type="text" id="location-name" required maxlength="120" placeholder="e.g. Study Desk, Top Drawer">
+            </div>
+            <div class="form-group">
+                <label for="location-type">Type</label>
+                <select id="location-type">
+                    <option value="BUILDING">Building</option>
+                    <option value="ROOM">Room</option>
+                    <option value="FURNITURE">Furniture</option>
+                    <option value="CONTAINER">Container / Box / Safe</option>
+                    <option value="FOLDER">Folder / Binder</option>
+                    <option value="OTHER">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="location-parent">Inside Parent Location</label>
+                <select id="location-parent">
+                    <option value="">None (Top-level)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="location-description">Description</label>
+                <textarea id="location-description" rows="2" maxlength="500" placeholder="Optional details"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" data-close="modal-location">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Location</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Asset History & Details Modal -->
+<div class="modal-backdrop hidden" id="modal-history">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="history-asset-title">Asset Details &amp; Location History</h3>
+            <button class="icon-btn" data-close="modal-history">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="history-asset-summary" class="summary-box"></div>
+            <div class="history-quick-actions" id="history-quick-actions"></div>
+            <h4 class="section-heading">Movement &amp; Status Timeline</h4>
+            <div id="asset-history-timeline" class="timeline"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Printable Tag Modal -->
+<div class="modal-backdrop hidden" id="modal-label">
+    <div class="modal modal-sm">
+        <div class="modal-header no-print">
+            <h3>Printable Storage Label</h3>
+            <button class="icon-btn" data-close="modal-label">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="printable-label-card" class="print-label"></div>
+            <div class="modal-footer no-print">
+                <button type="button" class="btn btn-ghost" data-close="modal-label">Close</button>
+                <button type="button" class="btn btn-primary" id="btn-print-label">Print Label</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

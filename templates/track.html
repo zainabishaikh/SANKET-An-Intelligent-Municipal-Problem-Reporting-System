@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#14532D">
+    <title>SANKET – Live 9-Stage Complaint Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #16A34A;
+            --green-dark: #14532D;
+            --green-light: #DCFCE7;
+            --green-tint: #F0FDF4;
+            --bg-page: #F8FAFC;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-subtle: #64748B;
+            --border-soft: #E2E8F0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+        }
+        .page-wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 18px 16px 48px;
+        }
+        .top-nav {
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .brand-cluster { display: flex; align-items: center; gap: 11px; }
+        .logo-badge {
+            width: 42px; height: 42px; border-radius: 13px;
+            background: var(--green-light);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-title { font-size: 1.05rem; font-weight: 800; color: var(--green-dark); }
+        .brand-sub { font-size: 0.72rem; color: var(--text-subtle); font-weight: 600; }
+        .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nav-btn {
+            height: 38px; padding: 0 14px; border-radius: 11px;
+            border: 1px solid var(--border-soft); background: #FFFFFF;
+            color: var(--text-main); text-decoration: none;
+            font-size: 0.8rem; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+        }
+        .nav-btn:hover { background: var(--green-tint); border-color: #BBF7D0; color: var(--green-dark); }
+        .nav-btn.primary { background: var(--green-primary); border-color: var(--green-primary); color: #FFFFFF; }
+        .nav-btn.primary:hover { background: var(--green-dark); }
+
+        .hero-header {
+            background: linear-gradient(135deg, #0B3B21 0%, #14532D 58%, #16A34A 100%);
+            color: #FFFFFF;
+            border-radius: 22px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .hero-header h1 { font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
+        .hero-header p { font-size: 0.86rem; color: var(--green-light); }
+        .live-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 999px;
+            padding: 7px 13px;
+            font-size: 0.76rem; font-weight: 700;
+        }
+        .live-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #4ADE80;
+            box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.28);
+        }
+
+        .search-bar-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .search-input {
+            flex: 1 1 240px;
+            height: 42px;
+            padding: 0 14px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.86rem;
+        }
+        .search-input:focus { outline: none; border-color: var(--green-primary); }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+        @media (max-width: 860px) {
+            .layout-grid { grid-template-columns: 1fr; }
+        }
+
+        .list-card, .detail-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+        }
+        .card-title {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-bottom: 12px;
+        }
+        .ticket-list { display: grid; gap: 10px; }
+        .ticket-item {
+            border: 1.5px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 12px 13px;
+            cursor: pointer;
+            background: #FFFFFF;
+            text-align: left;
+            font-family: inherit;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .ticket-item:hover { border-color: #86EFAC; background: var(--green-tint); }
+        .ticket-item.active { border-color: var(--green-primary); background: var(--green-tint); box-shadow: 0 0 0 2px rgba(22,163,74,0.12); }
+        .ticket-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+        .ticket-id { font-size: 0.82rem; font-weight: 800; color: var(--green-dark); }
+        .ticket-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+        .ticket-meta { font-size: 0.72rem; color: var(--text-subtle); margin-top: 4px; }
+
+        .pill {
+            display: inline-flex; align-items: center;
+            padding: 3px 9px; border-radius: 999px;
+            font-size: 0.71rem; font-weight: 700;
+        }
+        .pill-green { background: var(--green-light); color: var(--green-dark); }
+        .pill-amber { background: #FEF3C7; color: #92400E; }
+        .pill-red { background: #FEE2E2; color: #991B1B; }
+        .pill-grey { background: #E2E8F0; color: #475569; }
+
+        .seen-banner {
+            border-radius: 14px;
+            padding: 13px 15px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .seen-banner.viewed { background: var(--green-tint); border: 1.5px solid #86EFAC; color: var(--green-dark); }
+        .seen-banner.unseen { background: #FFFBEB; border: 1.5px solid #FDE68A; color: #92400E; }
+
+        .delay-banner {
+            background: #FEF2F2;
+            border: 1.5px solid #FECACA;
+            color: #991B1B;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: none;
+        }
+        .delay-banner.visible { display: block; }
+
+        /* 9-Stage Responsive Progress Tracker */
+        .timeline-section {
+            margin: 18px 0;
+            padding: 16px;
+            background: #F8FAFC;
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+        }
+        .timeline-grid {
+            display: grid;
+            gap: 10px;
+        }
+        @media (min-width: 980px) {
+            .timeline-horizontal {
+                display: grid;
+                grid-template-columns: repeat(9, 1fr);
+                gap: 6px;
+                margin-bottom: 14px;
+            }
+            .h-step {
+                text-align: center;
+                padding: 8px 4px;
+                border-radius: 10px;
+                border: 1px solid var(--border-soft);
+                background: #FFFFFF;
+                font-size: 0.68rem;
+                font-weight: 700;
+                color: var(--text-subtle);
+            }
+            .h-step.completed { background: var(--green-light); border-color: #86EFAC; color: var(--green-dark); }
+            .h-step.current { background: var(--green-primary); border-color: var(--green-dark); color: #FFFFFF; }
+            .h-step.delayed { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+        }
+        @media (max-width: 979px) {
+            .timeline-horizontal { display: none; }
+        }
+
+        .stage-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 11px 13px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .stage-row.completed { border-color: #86EFAC; background: #F0FDF4; }
+        .stage-row.current { border-color: var(--green-primary); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14); }
+        .stage-row.delayed { border-color: #F59E0B; background: #FFFBEB; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16); }
+        .stage-row.pending { opacity: 0.72; background: #F8FAFC; }
+        .stage-row.newly-completed { animation: pulseStage 1.8s ease; }
+        @keyframes pulseStage {
+            0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+            70% { box-shadow: 0 0 0 10px rgba(22, 163, 74, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+        }
+
+        .stage-marker {
+            width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.76rem; font-weight: 800;
+            background: #E2E8F0; color: #475569;
+        }
+        .stage-row.completed .stage-marker { background: var(--green-primary); color: #FFFFFF; }
+        .stage-row.current .stage-marker { background: var(--green-dark); color: #FFFFFF; }
+        .stage-row.delayed .stage-marker { background: #D97706; color: #FFFFFF; }
+
+        .stage-body { flex: 1; }
+        .stage-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .stage-name { font-size: 0.85rem; font-weight: 800; color: var(--text-main); }
+        .stage-time { font-size: 0.73rem; font-weight: 700; color: var(--green-dark); }
+        .stage-row.pending .stage-time { color: var(--text-subtle); }
+        .stage-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .meta-box {
+            background: #F8FAFC;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+        .meta-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-subtle); margin-bottom: 3px; }
+        .meta-val { font-size: 0.83rem; font-weight: 700; color: var(--text-main); word-break: break-word; }
+
+        .photo-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .photo-card {
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 10px;
+            background: #F8FAFC;
+        }
+        .photo-card img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 6px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 18px;
+            border: 1.5px dashed #CBD5E1;
+            border-radius: 16px;
+            color: var(--text-subtle);
+            font-size: 0.86rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <header class="top-nav">
+            <div class="brand-cluster">
+                <div class="logo-badge" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+                        <path d="M18 3C11.925 3 7 7.82 7 13.765C7 21.15 16.58 31.42 17.34 32.22C17.7 32.6 18.3 32.6 18.66 32.22C19.42 31.42 29 21.15 29 13.765C29 7.82 24.075 3 18 3Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+                        <path d="M12.5 21V13.5L16.2 11.2V21H12.5Z" fill="#14532D"/>
+                        <path d="M16.2 21V9.5L20 11.5V21H16.2Z" fill="#16A34A"/>
+                        <path d="M20 21V14.2L23.5 14.2V21H20Z" fill="#14532D"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">SANKET</div>
+                    <div class="brand-sub">Live Citizen Grievance Tracker</div>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-btn">Citizen Home</a>
+                <a href="file-complaint.html" class="nav-btn primary">+ File Complaint</a>
+                <button type="button" id="btn-logout" class="nav-btn">Logout</button>
+            </div>
+        </header>
+
+        <section class="hero-header">
+            <div>
+                <h1>Track Your Complaint Progress</h1>
+                <p>Monitor officer SEEN timestamps, assigned field staff, and every stage of SANKET's 9-stage lifecycle.</p>
+            </div>
+            <div class="live-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="live-sync-label">Live Sync Active &bull; Checking...</span>
+            </div>
+        </section>
+
+        <section class="search-bar-card" aria-label="Search Complaints">
+            <input type="text" id="ticket-search-input" class="search-input" placeholder="Search by Reference ID (e.g., SNK-2026-0001)">
+            <button type="button" id="btn-search-ticket" class="nav-btn primary">Search ID</button>
+            <button type="button" id="btn-clear-search" class="nav-btn">Show All</button>
+            <button type="button" id="btn-manual-refresh" class="nav-btn">Refresh Now</button>
+        </section>
+
+        <div class="layout-grid">
+            <aside class="list-card" aria-label="Your Complaints">
+                <h2 class="card-title">Your Complaints (<span id="complaints-count">0</span>)</h2>
+                <div id="complaint-list" class="ticket-list">
+                    <div class="empty-state">Loading your complaints...</div>
+                </div>
+            </aside>
+
+            <main class="detail-card" id="detail-panel">
+                <div class="empty-state">Select a complaint from the list or submit a new grievance to view its live 9-stage progress.</div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const POLL_INTERVAL_MS = 6000;
+            let allComplaints = [];
+            let selectedTicket = new URLSearchParams(window.location.search).get("ticket") || "";
+            let prevStageStateMap = {};
+            let isFetching = false;
+            let pollTimer = null;
+
+            function escapeHtml(val) {
+                return String(val == null ? "" : val)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function badgeClassForStatus(status) {
+                const s = String(status || "").toLowerCase();
+                if (s === "resolved" || s === "closed") return "pill-green";
+                if (s === "work in progress" || s === "under review" || s === "seen") return "pill-amber";
+                return "pill-grey";
+            }
+
+            function renderComplaintList() {
+                const container = document.getElementById("complaint-list");
+                document.getElementById("complaints-count").textContent = String(allComplaints.length);
+                if (!allComplaints.length) {
+                    container.innerHTML = `<div class="empty-state">No matching complaints found under your account.<br><br><a href="file-complaint.html" class="nav-btn primary">Report an Issue</a></div>`;
+                    document.getElementById("detail-panel").innerHTML = `<div class="empty-state">No complaint selected.</div>`;
+                    return;
+                }
+
+                if (!selectedTicket || !allComplaints.some(function (c) { return c.ticket_number === selectedTicket; })) {
+                    selectedTicket = allComplaints[0].ticket_number;
+                }
+
+                container.innerHTML = allComplaints.map(function (c) {
+                    const isActive = c.ticket_number === selectedTicket;
+                    const seenBadge = c.seen_at
+                        ? `<span class="pill pill-green">SEEN</span>`
+                        : `<span class="pill pill-grey">Awaiting View</span>`;
+                    return `
+                        <button type="button" class="ticket-item ${isActive ? "active" : ""}" data-ticket="${escapeHtml(c.ticket_number)}">
+                            <div class="ticket-top">
+                                <span class="ticket-id">${escapeHtml(c.ticket_number)}</span>
+                                <span class="pill ${badgeClassForStatus(c.status)}">${escapeHtml(c.status)}</span>
+                            </div>
+                            <div class="ticket-sub">${escapeHtml(c.category)} &bull; ${escapeHtml(c.ward)}</div>
+                            <div class="ticket-meta" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                                <span>${escapeHtml(c.created_at || "")}</span>
+                                ${seenBadge}
+                            </div>
+                        </button>
+                    `;
+                }).join("");
+            }
+
+            function renderSelectedDetail() {
+                const panel = document.getElementById("detail-panel");
+                const c = allComplaints.find(function (item) { return item.ticket_number === selectedTicket; });
+                if (!c) {
+                    panel.innerHTML = `<div class="empty-state">Select a complaint to inspect its 9-stage progress tracker.</div>`;
+                    return;
+                }
+
+                const sla = c.sla_status || {};
+                const timeline = c.timeline || [];
+                const prevStates = prevStageStateMap[c.ticket_number] || {};
+                const nextStates = {};
+                timeline.forEach(function (st) { nextStates[st.stage] = st.state; });
+
+                const seenBannerHtml = c.seen_at
+                    ? `
+                        <div class="seen-banner viewed">
+                            <div>
+                                <div style="font-size:0.86rem; font-weight:800;">Complaint Marked SEEN by Municipal Officer</div>
+                                <div style="font-size:0.78rem; margin-top:2px;">
+                                    Viewed by <strong>${escapeHtml(c.seen_by_officer_name || "Authorized Ward Officer")}</strong>
+                                    (${escapeHtml(c.seen_by_department || c.department)})
+                                </div>
+                            </div>
+                            <span class="pill pill-green" style="font-size:0.75rem;">SEEN at ${escapeHtml(c.seen_at)}</span>
+                        </div>
+                    `
+                    : `
+                        <div class="seen-banner unseen">
+                            <div>
+                                <div style="font-size:0.86rem; font-weight:800;">Awaiting Officer Inspection (Not Yet Seen)</div>
+                                <div style="font-size:0.78rem; margin-top:2px;">The exact SEEN timestamp and officer name will appear here immediately once your Ward Officer opens this complaint.</div>
+                            </div>
+                            <span class="pill pill-amber">Unseen</span>
+                        </div>
+                    `;
+
+                const delayBannerHtml = (sla.is_delayed || sla.unviewed_24h)
+                    ? `<div class="delay-banner visible">${escapeHtml(sla.delay_reason)}</div>`
+                    : "";
+
+                const horizontalStepsHtml = `
+                    <div class="timeline-horizontal" aria-hidden="true">
+                        ${timeline.map(function (st) {
+                            return `<div class="h-step ${escapeHtml(st.state)}">${escapeHtml(st.step)}. ${escapeHtml(st.stage)}</div>`;
+                        }).join("")}
+                    </div>
+                `;
+
+                const verticalStepsHtml = `
+                    <div class="timeline-grid">
+                        ${timeline.map(function (st) {
+                            const newlyCompleted = prevStates[st.stage] && prevStates[st.stage] !== "completed" && st.state === "completed";
+                            const stateLabel = st.state === "completed"
+                                ? "Completed"
+                                : (st.state === "delayed" ? "Current (SLA Delayed)" : (st.state === "current" ? "Current Stage" : "Pending"));
+                            const iconText = st.state === "completed" ? "&#10003;" : escapeHtml(st.step);
+                            return `
+                                <div class="stage-row ${escapeHtml(st.state)} ${newlyCompleted ? "newly-completed" : ""}">
+                                    <div class="stage-marker">${iconText}</div>
+                                    <div class="stage-body">
+                                        <div class="stage-head">
+                                            <span class="stage-name">${escapeHtml(st.step)}. ${escapeHtml(st.stage)}</span>
+                                            <span class="stage-time">${st.timestamp ? escapeHtml(st.timestamp) + " &bull; " : ""}${escapeHtml(stateLabel)}</span>
+                                        </div>
+                                        <div class="stage-desc">${escapeHtml(st.explanation)}</div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                `;
+
+                prevStageStateMap[c.ticket_number] = nextStates;
+
+                const photoCards = [];
+                if (c.photo_url) {
+                    photoCards.push(`
+                        <div class="photo-card">
+                            <div class="meta-label">Submitted Citizen Photo Evidence</div>
+                            <img src="${escapeHtml(c.photo_url)}" alt="Citizen complaint photo evidence">
+                        </div>
+                    `);
+                }
+                if (c.resolution_photo_url) {
+                    photoCards.push(`
+                        <div class="photo-card">
+                            <div class="meta-label">Officer Resolution Evidence Photo</div>
+                            <img src="${escapeHtml(c.resolution_photo_url)}" alt="Municipal resolution evidence photo">
+                        </div>
+                    `);
+                }
+
+                panel.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                        <div>
+                            <div style="font-size:0.75rem; font-weight:800; color:#16A34A; text-transform:uppercase;">${escapeHtml(c.ticket_number)}</div>
+                            <h2 style="font-size:1.2rem; font-weight:800; color:#0F172A; margin-top:2px;">${escapeHtml(c.category)}</h2>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <span class="pill ${badgeClassForStatus(c.status)}">Status: ${escapeHtml(c.status)}</span>
+                            <span class="pill ${c.severity === "Critical" ? "pill-red" : (c.severity === "High" ? "pill-amber" : "pill-green")}">Severity: ${escapeHtml(c.severity)}</span>
+                        </div>
+                    </div>
+
+                    ${seenBannerHtml}
+                    ${delayBannerHtml}
+
+                    <div class="meta-grid">
+                        <div class="meta-box">
+                            <div class="meta-label">Assigned Department</div>
+                            <div class="meta-val">${escapeHtml(c.department)}</div>
+                        </div>
+                        <div class="meta-box">
+                            <div class="meta-label">Ward &amp; Landmark</div>
+                            <div class="meta-val">${escapeHtml(c.ward)} &bull; ${escapeHtml(c.landmark)}</div>
+                        </div>
+                        <div class="meta-box">
+                            <div class="meta-label">Assigned Field Worker</div>
+                            <div class="meta-val">${escapeHtml(c.assigned_worker || "Pending assignment")}${c.worker_phone ? " (" + escapeHtml(c.worker_phone) + ")" : ""}</div>
+                        </div>
+                        <div class="meta-box">
+                            <div class="meta-label">Last Updated</div>
+                            <div class="meta-val">${escapeHtml(c.updated_at || c.created_at || "-")}</div>
+                        </div>
+                    </div>
+
+                    <div class="meta-box" style="margin-top:12px;">
+                        <div class="meta-label">Original Citizen Description</div>
+                        <div class="meta-val" style="font-weight:500; line-height:1.5;">${escapeHtml(c.raw_text)}</div>
+                    </div>
+
+                    <div class="timeline-section">
+                        <h3 class="card-title" style="margin-bottom:10px;">SANKET 9-Stage Accountability Progress</h3>
+                        ${horizontalStepsHtml}
+                        ${verticalStepsHtml}
+                    </div>
+
+                    ${(c.officer_remarks || c.resolution_notes || c.work_started_at || c.resolved_at) ? `
+                        <div class="meta-grid">
+                            ${c.work_started_at ? `<div class="meta-box"><div class="meta-label">Work Started At</div><div class="meta-val">${escapeHtml(c.work_started_at)}</div></div>` : ""}
+                            ${c.resolved_at ? `<div class="meta-box"><div class="meta-label">Completed / Resolved At</div><div class="meta-val">${escapeHtml(c.resolved_at)}</div></div>` : ""}
+                            ${c.officer_remarks ? `<div class="meta-box"><div class="meta-label">Officer Remarks</div><div class="meta-val">${escapeHtml(c.officer_remarks)}</div></div>` : ""}
+                            ${c.resolution_notes ? `<div class="meta-box"><div class="meta-label">Resolution Notes</div><div class="meta-val">${escapeHtml(c.resolution_notes)}</div></div>` : ""}
+                        </div>
+                    ` : ""}
+
+                    ${photoCards.length ? `<div class="photo-strip">${photoCards.join("")}</div>` : ""}
+                `;
+            }
+
+            async function fetchComplaints() {
+                if (isFetching) return;
+                isFetching = true;
+                try {
+                    const q = document.getElementById("ticket-search-input").value.trim();
+                    const url = q ? `/api/citizen/complaints?q=${encodeURIComponent(q)}` : "/api/citizen/complaints";
+                    const res = await fetch(url, { credentials: "same-origin" });
+                    if (res.status === 401 || res.status === 403) {
+                        window.location.href = "/login";
+                        return;
+                    }
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    allComplaints = data.complaints || [];
+                    document.getElementById("live-sync-label").textContent =
+                        `Live Sync Active • Last updated ${data.server_time || ""}`;
+                    renderComplaintList();
+                    renderSelectedDetail();
+                } finally {
+                    isFetching = false;
+                }
+            }
+
+            function startControlledPolling() {
+                if (pollTimer) clearInterval(pollTimer);
+                pollTimer = setInterval(function () {
+                    if (document.visibilityState === "visible") {
+                        fetchComplaints();
+                    }
+                }, POLL_INTERVAL_MS);
+            }
+
+            document.addEventListener("visibilitychange", function () {
+                if (document.visibilityState === "visible") {
+                    fetchComplaints();
+                }
+            });
+
+            document.getElementById("complaint-list").addEventListener("click", function (ev) {
+                const btn = ev.target.closest(".ticket-item");
+                if (!btn) return;
+                selectedTicket = btn.getAttribute("data-ticket") || "";
+                renderComplaintList();
+                renderSelectedDetail();
+            });
+
+            document.getElementById("btn-search-ticket").addEventListener("click", fetchComplaints);
+            document.getElementById("btn-manual-refresh").addEventListener("click", fetchComplaints);
+            document.getElementById("btn-clear-search").addEventListener("click", function () {
+                document.getElementById("ticket-search-input").value = "";
+                fetchComplaints();
+            });
+            document.getElementById("ticket-search-input").addEventListener("keydown", function (ev) {
+                if (ev.key === "Enter") fetchComplaints();
+            });
+
+            document.getElementById("btn-logout").addEventListener("click", async function () {
+                await fetch("/api/logout", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ role: "Citizen" })
+                });
+                sessionStorage.removeItem("sanket_citizen_user");
+                localStorage.removeItem("sanket_citizen_user");
+                window.location.href = "/";
+            });
+
+            fetchComplaints();
+            startControlledPolling();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#14532D">
+    <title>SANKET – Ward Officer Login | Municipal Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #16A34A;
+            --green-hover: #15803D;
+            --green-dark: #14532D;
+            --green-light: #DCFCE7;
+            --green-tint: #F0FDF4;
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-subtle: #64748B;
+            --border-soft: #E2E8F0;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --danger-border: #FECACA;
+            --shadow-card: 0 20px 45px -12px rgba(20, 83, 45, 0.14), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+            --shadow-btn: 0 10px 20px -6px rgba(20, 83, 45, 0.40);
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(220, 252, 231, 0.85) 0%, transparent 42%),
+                radial-gradient(circle at 88% 88%, rgba(20, 83, 45, 0.10) 0%, transparent 38%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            border-radius: 28px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(20, 83, 45, 0.14);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .civic-banner {
+            background: linear-gradient(135deg, #0B3B21 0%, var(--green-dark) 55%, var(--green-primary) 100%);
+            padding: 26px 24px 24px;
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .civic-banner::after {
+            content: "";
+            position: absolute;
+            right: -36px;
+            top: -36px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .back-role-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+            transition: background-color 0.15s ease;
+        }
+
+        .back-role-btn:hover {
+            background: rgba(255, 255, 255, 0.26);
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .civic-logo-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px rgba(11, 59, 33, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand-copy h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            color: #FFFFFF;
+        }
+
+        .brand-copy .tagline {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--green-light);
+            margin-top: 3px;
+        }
+
+        .civic-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #DCFCE7;
+        }
+
+        .civic-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ADE80;
+        }
+
+        .form-body {
+            padding: 26px 24px 28px;
+        }
+
+        .welcome-header {
+            margin-bottom: 22px;
+        }
+
+        .welcome-header h2 {
+            font-size: 1.42rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .welcome-header p {
+            margin-top: 4px;
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .status-banner {
+            display: none;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 18px;
+            animation: slideFade 0.2s ease;
+        }
+
+        .status-banner.visible { display: flex; }
+        .status-banner.error { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+        .status-banner.success { background: var(--green-tint); color: var(--green-dark); border: 1px solid #86EFAC; }
+
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .field-group { margin-bottom: 16px; }
+        .label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; gap: 8px; }
+        .field-label { font-size: 0.82rem; font-weight: 700; color: var(--text-main); }
+
+        .mode-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #F1F5F9;
+            color: var(--text-subtle);
+            transition: all 0.2s ease;
+        }
+        .mode-badge.phone-mode { background: var(--green-light); color: var(--green-dark); }
+        .mode-badge.email-mode { background: #E0F2FE; color: #0369A1; }
+
+        .input-shell { position: relative; display: flex; align-items: center; }
+
+        .input-icon-left {
+            position: absolute;
+            left: 15px;
+            color: var(--text-subtle);
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 50px;
+            padding: 0 16px 0 44px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-soft);
+            background: #F8FAFC;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-input.has-toggle { padding-right: 48px; }
+        .form-input::placeholder { color: #94A3B8; font-weight: 400; }
+
+        .form-input:focus {
+            background: #FFFFFF;
+            border-color: var(--green-primary);
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+        }
+
+        .input-shell:focus-within .input-icon-left { color: var(--green-primary); }
+        .form-input.is-invalid { border-color: var(--danger); background: #FFFBFB; }
+
+        .eye-toggle-btn {
+            position: absolute;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            color: var(--text-subtle);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .eye-toggle-btn:hover { background: var(--green-light); color: var(--green-dark); }
+        .field-error { display: none; margin-top: 6px; font-size: 0.77rem; font-weight: 600; color: var(--danger); }
+        .field-error.visible { display: block; }
+
+        .options-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 4px 0 22px;
+        }
+
+        .remember-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .remember-checkbox {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--green-primary);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .forgot-btn {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: var(--green-primary);
+            cursor: pointer;
+            padding: 4px 2px;
+        }
+        .forgot-btn:hover { color: var(--green-dark); text-decoration: underline; }
+
+        .btn-login {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--green-hover) 0%, var(--green-dark) 100%);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: var(--shadow-btn);
+            transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-login:hover:not(:disabled) {
+            background: var(--green-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-login:disabled { opacity: 0.72; cursor: not-allowed; }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #FFFFFF;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+        .btn-login.loading .spinner { display: inline-block; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .authority-notice {
+            margin-top: 22px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--green-tint);
+            border: 1px solid #BBF7D0;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--green-dark);
+            text-align: center;
+            line-height: 1.45;
+        }
+
+        /* Modal Styles */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 1000;
+        }
+        .modal-backdrop.open { display: flex; }
+
+        .modal-card {
+            width: 100%;
+            max-width: 400px;
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: 24px 22px;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.28);
+            border: 1px solid var(--border-soft);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h3 { font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
+        .modal-header p { margin-top: 4px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+
+        .modal-close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: #F1F5F9;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .modal-close-btn:hover { background: var(--green-light); color: var(--green-dark); }
+
+        .policy-box {
+            background: #F8FAFC;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+        .policy-title { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+        .policy-rule { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 600; color: var(--text-subtle); margin-top: 4px; }
+        .policy-rule.passed { color: var(--green-primary); }
+        .policy-dot { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; flex-shrink: 0; }
+        .policy-rule.passed .policy-dot { background: var(--green-primary); }
+
+        @media (max-width: 440px) {
+            body { padding: 12px; }
+            .app-shell { border-radius: 24px; }
+            .civic-banner { padding: 22px 18px 20px; }
+            .form-body { padding: 22px 18px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="app-shell" aria-label="SANKET Ward Officer Login">
+        <header class="civic-banner">
+            <a href="role-select.html" class="back-role-btn" aria-label="Back to Role Selection">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Back to Role Selection</span>
+            </a>
+
+            <div class="brand-row">
+                <div class="civic-logo-box" aria-hidden="true">
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 3C11.925 3 7 7.82 7 13.765C7 21.15 16.58 31.42 17.34 32.22C17.7 32.6 18.3 32.6 18.66 32.22C19.42 31.42 29 21.15 29 13.765C29 7.82 24.075 3 18 3Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+                        <path d="M12.5 21V13.5L16.2 11.2V21H12.5Z" fill="#14532D"/>
+                        <path d="M16.2 21V9.5L20 11.5V21H16.2Z" fill="#16A34A"/>
+                        <path d="M20 21V14.2L23.5 14.2V21H20Z" fill="#14532D"/>
+                        <rect x="11" y="20.6" width="14" height="1.8" rx="0.9" fill="#14532D"/>
+                    </svg>
+                </div>
+                <div class="brand-copy">
+                    <h1>SANKET</h1>
+                    <p class="tagline">Your City, Your Voice.</p>
+                </div>
+            </div>
+            <div class="civic-pill">
+                <span class="civic-pill-dot"></span>
+                <span>Ward Officer Administration Portal</span>
+            </div>
+        </header>
+
+        <section class="form-body">
+            <div class="welcome-header">
+                <h2>Ward Officer Login</h2>
+                <p>Login with your authorized municipal officer credentials.</p>
+            </div>
+
+            <div id="login-banner" class="status-banner" role="alert" aria-live="polite"></div>
+
+            <form id="officer-login-form" novalidate>
+                <div class="field-group">
+                    <div class="label-row">
+                        <label for="officer-identifier" class="field-label">Official Email / Mobile Number</label>
+                        <span id="identifier-mode-badge" class="mode-badge">Email or 10-digit Mobile</span>
+                    </div>
+                    <div class="input-shell">
+                        <span class="input-icon-left" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                <polyline points="3,7 12,13 21,7"></polyline>
+                            </svg>
+                        </span>
+                        <input type="text" id="officer-identifier" class="form-input" placeholder="Enter email or mobile number" autocomplete="username" required>
+                    </div>
+                    <p id="err-identifier" class="field-error"></p>
+                </div>
+
+                <div class="field-group">
+                    <div class="label-row">
+                        <label for="officer-password" class="field-label">Password</label>
+                    </div>
+                    <div class="input-shell">
+                        <span class="input-icon-left" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </span>
+                        <input type="password" id="officer-password" class="form-input has-toggle" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" id="toggle-officer-password" class="eye-toggle-btn" aria-label="Show password">
+                            <svg id="eye-icon-officer" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="err-password" class="field-error"></p>
+                </div>
+
+                <div class="options-row">
+                    <label class="remember-label" for="remember-me">
+                        <input type="checkbox" id="remember-me" class="remember-checkbox">
+                        <span>Remember Me</span>
+                    </label>
+                    <button type="button" id="open-forgot-modal" class="forgot-btn">
+                        Forgot Password?
+                    </button>
+                </div>
+
+                <button type="submit" id="btn-login" class="btn-login">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span id="btn-login-text">Login to Officer Portal</span>
+                </button>
+            </form>
+
+            <div class="authority-notice">
+                Authorized Ward Officers &amp; Municipal Personnel only. All officer portal sessions are role-verified by the server.
+            </div>
+        </section>
+    </main>
+
+    <!-- Officer Forgot Password Modal -->
+    <div id="forgot-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <h3 id="forgot-modal-title">Reset Officer Password</h3>
+                    <p id="forgot-modal-subtitle">Enter your registered official email or 10-digit mobile number.</p>
+                </div>
+                <button type="button" id="close-forgot-modal" class="modal-close-btn" aria-label="Close modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="forgot-banner" class="status-banner" role="alert" aria-live="polite"></div>
+
+            <form id="forgot-lookup-form" novalidate>
+                <div class="field-group">
+                    <div class="label-row">
+                        <label for="forgot-identifier" class="field-label">Registered Email or Mobile Number</label>
+                        <span id="forgot-mode-badge" class="mode-badge">Email or 10-digit Mobile</span>
+                    </div>
+                    <div class="input-shell">
+                        <span class="input-icon-left" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </span>
+                        <input type="text" id="forgot-identifier" class="form-input" placeholder="Enter email or mobile number" required>
+                    </div>
+                    <p id="err-forgot-ident" class="field-error"></p>
+                </div>
+
+                <button type="submit" id="btn-forgot-verify" class="btn-login">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span id="btn-forgot-verify-text">Verify Account</span>
+                </button>
+            </form>
+
+            <form id="forgot-reset-form" style="display: none;" novalidate>
+                <div class="field-group">
+                    <div class="label-row">
+                        <label for="reset-new-password" class="field-label">New Password</label>
+                    </div>
+                    <div class="input-shell">
+                        <span class="input-icon-left" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </span>
+                        <input type="password" id="reset-new-password" class="form-input has-toggle" placeholder="Create strong new password" required>
+                        <button type="button" id="toggle-reset-password" class="eye-toggle-btn" aria-label="Show new password">
+                            <svg id="eye-icon-reset" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="err-reset-pass" class="field-error"></p>
+                </div>
+
+                <div class="policy-box">
+                    <div class="policy-title">Password Policy</div>
+                    <div id="rule-upper" class="policy-rule"><span class="policy-dot"></span>First character must be uppercase (A-Z)</div>
+                    <div id="rule-len" class="policy-rule"><span class="policy-dot"></span>Minimum 9 characters</div>
+                    <div id="rule-special" class="policy-rule"><span class="policy-dot"></span>At least one special character (@, #, $, %, &, !)</div>
+                </div>
+
+                <div class="field-group">
+                    <div class="label-row">
+                        <label for="reset-confirm-password" class="field-label">Confirm New Password</label>
+                    </div>
+                    <div class="input-shell">
+                        <span class="input-icon-left" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </span>
+                        <input type="password" id="reset-confirm-password" class="form-input" placeholder="Re-enter new password" required>
+                    </div>
+                    <p id="err-reset-confirm" class="field-error"></p>
+                </div>
+
+                <button type="submit" id="btn-reset-save" class="btn-login">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span id="btn-reset-save-text">Reset Password</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            const MOBILE_REGEX = /^\d{10}$/;
+            const REMEMBER_KEY = "sanket_officer_remembered";
+            const SESSION_KEY = "sanket_officer_user";
+            const SELECTED_ROLE = "Officer";
+
+            const EYE_OPEN_SVG = `
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            `;
+            const EYE_CLOSED_SVG = `
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+            `;
+
+            const loginForm = document.getElementById("officer-login-form");
+            const identInput = document.getElementById("officer-identifier");
+            const identBadge = document.getElementById("identifier-mode-badge");
+            const passwordInput = document.getElementById("officer-password");
+            const togglePasswordBtn = document.getElementById("toggle-officer-password");
+            const eyeIcon = document.getElementById("eye-icon-officer");
+            const rememberCheckbox = document.getElementById("remember-me");
+            const loginBtn = document.getElementById("btn-login");
+            const loginBtnText = document.getElementById("btn-login-text");
+            const loginBanner = document.getElementById("login-banner");
+
+            const forgotModal = document.getElementById("forgot-modal");
+            const openForgotBtn = document.getElementById("open-forgot-modal");
+            const closeForgotBtn = document.getElementById("close-forgot-modal");
+            const forgotSubtitle = document.getElementById("forgot-modal-subtitle");
+            const forgotBanner = document.getElementById("forgot-banner");
+            const forgotLookupForm = document.getElementById("forgot-lookup-form");
+            const forgotIdentInput = document.getElementById("forgot-identifier");
+            const forgotModeBadge = document.getElementById("forgot-mode-badge");
+            const forgotVerifyBtn = document.getElementById("btn-forgot-verify");
+            const forgotVerifyText = document.getElementById("btn-forgot-verify-text");
+
+            const forgotResetForm = document.getElementById("forgot-reset-form");
+            const resetPassInput = document.getElementById("reset-new-password");
+            const resetConfirmInput = document.getElementById("reset-confirm-password");
+            const toggleResetBtn = document.getElementById("toggle-reset-password");
+            const eyeIconReset = document.getElementById("eye-icon-reset");
+            const resetSaveBtn = document.getElementById("btn-reset-save");
+            const resetSaveText = document.getElementById("btn-reset-save-text");
+
+            let isSubmittingLogin = false;
+            let isSubmittingForgot = false;
+            let verifiedResetIdentifier = "";
+
+            function showBanner(el, msg, type) {
+                el.textContent = msg;
+                el.className = `status-banner visible ${type}`;
+            }
+
+            function clearBanner(el) {
+                el.textContent = "";
+                el.className = "status-banner";
+            }
+
+            function setFieldError(inputEl, errId, msg) {
+                const errEl = document.getElementById(errId);
+                if (msg) {
+                    inputEl.classList.add("is-invalid");
+                    errEl.textContent = msg;
+                    errEl.classList.add("visible");
+                } else {
+                    inputEl.classList.remove("is-invalid");
+                    errEl.textContent = "";
+                    errEl.classList.remove("visible");
+                }
+            }
+
+            function attachSmartIdentifierBehavior(inputEl, badgeEl, errId) {
+                let phoneMode = false;
+
+                function syncMode() {
+                    const val = inputEl.value;
+                    if (val.length === 0) {
+                        phoneMode = false;
+                        inputEl.removeAttribute("maxlength");
+                        inputEl.setAttribute("inputmode", "text");
+                        badgeEl.textContent = "Email or 10-digit Mobile";
+                        badgeEl.className = "mode-badge";
+                        return;
+                    }
+                    if (/^\d/.test(val)) {
+                        phoneMode = true;
+                        const digitsOnly = val.replace(/\D/g, "").slice(0, 10);
+                        if (inputEl.value !== digitsOnly) inputEl.value = digitsOnly;
+                        inputEl.setAttribute("maxlength", "10");
+                        inputEl.setAttribute("inputmode", "numeric");
+                        badgeEl.textContent = `Mobile (${digitsOnly.length}/10 digits)`;
+                        badgeEl.className = "mode-badge phone-mode";
+                    } else {
+                        phoneMode = false;
+                        inputEl.removeAttribute("maxlength");
+                        inputEl.setAttribute("inputmode", "email");
+                        badgeEl.textContent = "Email Mode";
+                        badgeEl.className = "mode-badge email-mode";
+                    }
+                }
+
+                inputEl.addEventListener("keydown", function (e) {
+                    if (!phoneMode) return;
+                    const allowed = [
+                        "Backspace", "Delete", "ArrowLeft", "ArrowRight", "Tab", "Home", "End", "Enter"
+                    ].includes(e.key) || e.ctrlKey || e.metaKey;
+                    if (allowed) return;
+                    const selLen = (inputEl.selectionEnd || 0) - (inputEl.selectionStart || 0);
+                    if (selLen === inputEl.value.length && /^[a-zA-Z]$/.test(e.key)) return;
+                    if (!/^\d$/.test(e.key) || inputEl.value.length - selLen >= 10) e.preventDefault();
+                });
+
+                inputEl.addEventListener("input", function () {
+                    syncMode();
+                    setFieldError(inputEl, errId, "");
+                    clearBanner(loginBanner);
+                });
+
+                inputEl.addEventListener("blur", function () {
+                    if (inputEl.value.trim().length > 0) validateIdentifierValue(inputEl, errId);
+                });
+
+                return syncMode;
+            }
+
+            function validateIdentifierValue(inputEl, errId) {
+                const raw = inputEl.value.trim();
+                if (!raw) {
+                    setFieldError(inputEl, errId, "Please enter your email address or 10-digit mobile number.");
+                    return false;
+                }
+                if (/^\d/.test(raw)) {
+                    if (!MOBILE_REGEX.test(raw)) {
+                        setFieldError(inputEl, errId, "Mobile number must contain exactly 10 digits.");
+                        return false;
+                    }
+                } else if (!EMAIL_REGEX.test(raw)) {
+                    setFieldError(inputEl, errId, "Please enter a valid email address.");
+                    return false;
+                }
+                setFieldError(inputEl, errId, "");
+                return true;
+            }
+
+            function validateResetPasswordPolicy(password) {
+                const upperStart = password.length > 0 && /^[A-Z]/.test(password);
+                const minLen = password.length >= 9;
+                const hasSpecial = /[@#$%&!]/.test(password);
+                document.getElementById("rule-upper").classList.toggle("passed", upperStart);
+                document.getElementById("rule-len").classList.toggle("passed", minLen);
+                document.getElementById("rule-special").classList.toggle("passed", hasSpecial);
+
+                if (!password) return "Please enter a new password.";
+                if (!upperStart) return "First character of the password must be uppercase (A-Z).";
+                if (!minLen) return "Password must be at least 9 characters long.";
+                if (!hasSpecial) return "Password must contain at least one special character (@, #, $, %, &, !).";
+                return "";
+            }
+
+            function toggleVisibility(inputEl, svgEl, btnEl) {
+                const hidden = inputEl.type === "password";
+                inputEl.type = hidden ? "text" : "password";
+                svgEl.innerHTML = hidden ? EYE_OPEN_SVG : EYE_CLOSED_SVG;
+                btnEl.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
+            }
+
+            const syncIdentMode = attachSmartIdentifierBehavior(identInput, identBadge, "err-identifier");
+            const syncForgotIdentMode = attachSmartIdentifierBehavior(forgotIdentInput, forgotModeBadge, "err-forgot-ident");
+
+            try {
+                const saved = localStorage.getItem(REMEMBER_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.identifier) identInput.value = parsed.identifier;
+                    rememberCheckbox.checked = true;
+                    syncIdentMode();
+                }
+            } catch (_) {
+                localStorage.removeItem(REMEMBER_KEY);
+            }
+
+            passwordInput.addEventListener("input", function () {
+                setFieldError(passwordInput, "err-password", "");
+                clearBanner(loginBanner);
+            });
+            togglePasswordBtn.addEventListener("click", function () {
+                toggleVisibility(passwordInput, eyeIcon, togglePasswordBtn);
+            });
+            toggleResetBtn.addEventListener("click", function () {
+                toggleVisibility(resetPassInput, eyeIconReset, toggleResetBtn);
+            });
+
+            loginForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                if (isSubmittingLogin) return;
+                clearBanner(loginBanner);
+
+                const identOk = validateIdentifierValue(identInput, "err-identifier");
+                const password = passwordInput.value;
+
+                let passOk = true;
+                if (!password) {
+                    setFieldError(passwordInput, "err-password", "Password is required.");
+                    passOk = false;
+                } else {
+                    setFieldError(passwordInput, "err-password", "");
+                }
+
+                if (!identOk || !passOk) return;
+
+                isSubmittingLogin = true;
+                loginBtn.disabled = true;
+                loginBtn.classList.add("loading");
+                loginBtnText.textContent = "Verifying Officer...";
+
+                try {
+                    const res = await fetch("/api/login", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            identifier: identInput.value.trim(),
+                            password: password,
+                            selected_role: SELECTED_ROLE
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.detail || "Officer authentication failed.");
+
+                    if (rememberCheckbox.checked) {
+                        localStorage.setItem(REMEMBER_KEY, JSON.stringify({
+                            identifier: identInput.value.trim()
+                        }));
+                    } else {
+                        localStorage.removeItem(REMEMBER_KEY);
+                    }
+
+                    const storage = rememberCheckbox.checked ? localStorage : sessionStorage;
+                    storage.setItem(SESSION_KEY, JSON.stringify(data.user));
+
+                    showBanner(loginBanner, data.message || "Officer verified! Loading dashboard...", "success");
+                    setTimeout(function () {
+                        window.location.href = "/officer-dashboard";
+                    }, 600);
+                } catch (err) {
+                    showBanner(loginBanner, err.message || "Unable to sign in.", "error");
+                } finally {
+                    isSubmittingLogin = false;
+                    loginBtn.disabled = false;
+                    loginBtn.classList.remove("loading");
+                    loginBtnText.textContent = "Login to Officer Portal";
+                }
+            });
+
+            openForgotBtn.addEventListener("click", function () {
+                verifiedResetIdentifier = "";
+                clearBanner(forgotBanner);
+                forgotSubtitle.textContent = "Enter your registered official email or 10-digit mobile number.";
+                forgotLookupForm.style.display = "block";
+                forgotResetForm.style.display = "none";
+                forgotIdentInput.value = identInput.value.trim();
+                resetPassInput.value = "";
+                resetConfirmInput.value = "";
+                syncForgotIdentMode();
+                validateResetPasswordPolicy("");
+                forgotModal.classList.add("open");
+            });
+
+            closeForgotBtn.addEventListener("click", function () { forgotModal.classList.remove("open"); });
+            forgotModal.addEventListener("click", function (e) { if (e.target === forgotModal) forgotModal.classList.remove("open"); });
+
+            forgotLookupForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                if (isSubmittingForgot) return;
+                clearBanner(forgotBanner);
+                if (!validateIdentifierValue(forgotIdentInput, "err-forgot-ident")) return;
+
+                isSubmittingForgot = true;
+                forgotVerifyBtn.disabled = true;
+                forgotVerifyBtn.classList.add("loading");
+                forgotVerifyText.textContent = "Verifying...";
+
+                try {
+                    const ident = forgotIdentInput.value.trim();
+                    const res = await fetch("/api/forgot-password", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ identifier: ident, selected_role: SELECTED_ROLE })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.detail || "Officer lookup failed.");
+                    verifiedResetIdentifier = ident;
+                    forgotLookupForm.style.display = "none";
+                    forgotResetForm.style.display = "block";
+                    forgotSubtitle.textContent = `Account verified (${data.username}). Set a new password below.`;
+                    showBanner(forgotBanner, data.message, "success");
+                } catch (err) {
+                    showBanner(forgotBanner, err.message, "error");
+                } finally {
+                    isSubmittingForgot = false;
+                    forgotVerifyBtn.disabled = false;
+                    forgotVerifyBtn.classList.remove("loading");
+                    forgotVerifyText.textContent = "Verify Account";
+                }
+            });
+
+            resetPassInput.addEventListener("input", function () {
+                const msg = validateResetPasswordPolicy(resetPassInput.value);
+                setFieldError(resetPassInput, "err-reset-pass", resetPassInput.value ? msg : "");
+                clearBanner(forgotBanner);
+            });
+
+            forgotResetForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                if (isSubmittingForgot) return;
+                clearBanner(forgotBanner);
+
+                const newPassword = resetPassInput.value;
+                const confirmPassword = resetConfirmInput.value;
+                const pwErr = validateResetPasswordPolicy(newPassword);
+
+                let valid = true;
+                if (pwErr) { setFieldError(resetPassInput, "err-reset-pass", pwErr); valid = false; }
+                else { setFieldError(resetPassInput, "err-reset-pass", ""); }
+                if (!confirmPassword || confirmPassword !== newPassword) {
+                    setFieldError(resetConfirmInput, "err-reset-confirm", "Passwords do not match.");
+                    valid = false;
+                } else {
+                    setFieldError(resetConfirmInput, "err-reset-confirm", "");
+                }
+                if (!valid) return;
+
+                isSubmittingForgot = true;
+                resetSaveBtn.disabled = true;
+                resetSaveBtn.classList.add("loading");
+                resetSaveText.textContent = "Updating Password...";
+
+                try {
+                    const res = await fetch("/api/reset-password", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            identifier: verifiedResetIdentifier,
+                            new_password: newPassword,
+                            selected_role: SELECTED_ROLE
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.detail || "Password reset failed.");
+                    showBanner(forgotBanner, data.message, "success");
+                    forgotResetForm.style.display = "none";
+                } catch (err) {
+                    showBanner(forgotBanner, err.message, "error");
+                } finally {
+                    isSubmittingForgot = false;
+                    resetSaveBtn.disabled = false;
+                    resetSaveBtn.classList.remove("loading");
+                    resetSaveText.textContent = "Reset Password";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

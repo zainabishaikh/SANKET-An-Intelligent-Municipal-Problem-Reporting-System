@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#16A34A">
+    <title>SANKET – Register | Municipal Civic Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #16A34A;
+            --green-hover: #15803D;
+            --green-dark: #14532D;
+            --green-light: #DCFCE7;
+            --green-tint: #F0FDF4;
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-subtle: #64748B;
+            --border-soft: #E2E8F0;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --danger-border: #FECACA;
+            --shadow-card: 0 20px 45px -12px rgba(20, 83, 45, 0.12), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+            --shadow-btn: 0 10px 20px -6px rgba(22, 163, 74, 0.38);
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(220, 252, 231, 0.85) 0%, transparent 42%),
+                radial-gradient(circle at 88% 88%, rgba(22, 163, 74, 0.09) 0%, transparent 38%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 430px;
+            background: var(--bg-card);
+            border-radius: 28px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(22, 163, 74, 0.12);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Civic Header */
+        .civic-banner {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-primary) 100%);
+            padding: 24px 24px 22px;
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .civic-banner::after {
+            content: "";
+            position: absolute;
+            right: -36px;
+            top: -36px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .civic-logo-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px rgba(20, 83, 45, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand-copy h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            color: #FFFFFF;
+        }
+
+        .brand-copy .tagline {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--green-light);
+            margin-top: 3px;
+        }
+
+        /* Step Progress Bar */
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            transition: all 0.2s ease;
+        }
+
+        .step-pill.active {
+            background: #FFFFFF;
+            color: var(--green-dark);
+            border-color: #FFFFFF;
+        }
+
+        .step-pill.completed {
+            background: #86EFAC;
+            color: var(--green-dark);
+            border-color: #86EFAC;
+        }
+
+        /* Body */
+        .form-body {
+            padding: 24px 22px 26px;
+        }
+
+        .section-header {
+            margin-bottom: 18px;
+        }
+
+        .section-header h2 {
+            font-size: 1.38rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            margin-top: 4px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* Feedback Banner */
+        .status-banner {
+            display: none;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 16px;
+            animation: slideFade 0.2s ease;
+        }
+
+        .status-banner.visible {
+            display: flex;
+        }
+
+        .status-banner.error {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        .status-banner.success {
+            background: var(--green-tint);
+            color: var(--green-dark);
+            border: 1px solid #86EFAC;
+        }
+
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Inputs */
+        .field-group {
+            margin-bottom: 14px;
+        }
+
+        .label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+
+        .field-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .mode-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #F1F5F9;
+            color: var(--text-subtle);
+            transition: all 0.2s ease;
+        }
+
+        .mode-badge.ready {
+            background: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .input-shell {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon-left {
+            position: absolute;
+            left: 14px;
+            color: var(--text-subtle);
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            height: 48px;
+            padding: 0 15px 0 42px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-soft);
+            background: #F8FAFC;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-input.has-toggle {
+            padding-right: 46px;
+        }
+
+        .form-input::placeholder {
+            color: #94A3B8;
+            font-weight: 400;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            background: #FFFFFF;
+            border-color: var(--green-primary);
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+        }
+
+        .input-shell:focus-within .input-icon-left {
+            color: var(--green-primary);
+        }
+
+        .form-input.is-invalid {
+            border-color: var(--danger);
+            background: #FFFBFB;
+        }
+
+        .eye-toggle-btn {
+            position: absolute;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            color: var(--text-subtle);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .eye-toggle-btn:hover {
+            background: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .field-error {
+            display: none;
+            margin-top: 5px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--danger);
+        }
+
+        .field-error.visible {
+            display: block;
+        }
+
+        /* Password Policy Box */
+        .policy-box {
+            background: #F8FAFC;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+
+        .policy-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .policy-rule {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.77rem;
+            font-weight: 600;
+            color: var(--text-subtle);
+            margin-top: 4px;
+            transition: color 0.2s ease;
+        }
+
+        .policy-rule.passed {
+            color: var(--green-primary);
+        }
+
+        .policy-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #CBD5E1;
+            flex-shrink: 0;
+            transition: background 0.2s ease;
+        }
+
+        .policy-rule.passed .policy-dot {
+            background: var(--green-primary);
+        }
+
+        /* Primary Button */
+        .btn-primary {
+            width: 100%;
+            height: 50px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-hover) 100%);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: var(--shadow-btn);
+            transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--green-hover) 0%, var(--green-dark) 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.72;
+            cursor: not-allowed;
+        }
+
+        .spinner {
+            width: 17px;
+            height: 17px;
+            border: 2.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #FFFFFF;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+
+        .btn-primary.loading .spinner {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .auth-footer {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-soft);
+            text-align: center;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .auth-footer a {
+            color: var(--green-primary);
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .auth-footer a:hover {
+            color: var(--green-dark);
+            text-decoration: underline;
+        }
+
+        /* Step 2: Mobile OTP View */
+        #otp-step-view {
+            display: none;
+            flex-direction: column;
+            animation: slideFade 0.25s ease;
+        }
+
+        #otp-step-view.active {
+            display: flex;
+        }
+
+        /* Floating Top-of-Screen Push Notification Toast (Android/iOS Heads-Up Style) */
+        .push-toast {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translate(-50%, -140%);
+            width: calc(100% - 24px);
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            color: var(--text-main);
+            border-radius: 18px;
+            padding: 13px 14px;
+            box-shadow: 0 20px 42px -10px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(22, 163, 74, 0.16);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        .push-toast.visible {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .push-app-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--green-primary);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .push-content {
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .push-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-subtle);
+            margin-bottom: 2px;
+        }
+
+        .push-body {
+            font-size: 0.83rem;
+            color: var(--text-main);
+            font-weight: 500;
+            line-height: 1.35;
+        }
+
+        .push-code {
+            color: var(--green-dark);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+        }
+
+        .push-fill-btn {
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: none;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .push-fill-btn:hover {
+            background: #BBF7D0;
+        }
+
+        .push-close-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: #F1F5F9;
+            color: var(--text-subtle);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .otp-shield-wrap {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: var(--green-light);
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .otp-center-copy {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .otp-center-copy h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .otp-center-copy p {
+            margin-top: 4px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .otp-boxes-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .otp-digit-input {
+            width: 100%;
+            height: 52px;
+            border-radius: 13px;
+            border: 1.8px solid #CBD5E1;
+            background: #F8FAFC;
+            text-align: center;
+            font-family: inherit;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .otp-digit-input:focus {
+            background: #FFFFFF;
+            border-color: var(--green-primary);
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+        }
+
+        .otp-actions-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 4px 0 16px;
+            font-size: 0.8rem;
+        }
+
+        .text-link-btn {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--green-primary);
+            cursor: pointer;
+            padding: 4px 0;
+        }
+
+        .text-link-btn.muted {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .text-link-btn:hover {
+            text-decoration: underline;
+        }
+
+        .timer-label {
+            color: var(--text-subtle);
+            font-weight: 600;
+        }
+
+        @media (max-width: 440px) {
+            body { padding: 12px; }
+            .app-shell { border-radius: 24px; }
+            .form-body { padding: 20px 16px 22px; }
+            .otp-digit-input { height: 48px; font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+    <main class="app-shell" aria-label="SANKET Registration">
+        <!-- Civic Header -->
+        <header class="civic-banner">
+            <div class="brand-row">
+                <div class="civic-logo-box" aria-hidden="true">
+                    <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 3C11.925 3 7 7.82 7 13.765C7 21.15 16.58 31.42 17.34 32.22C17.7 32.6 18.3 32.6 18.66 32.22C19.42 31.42 29 21.15 29 13.765C29 7.82 24.075 3 18 3Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+                        <path d="M12.5 21V13.5L16.2 11.2V21H12.5Z" fill="#14532D"/>
+                        <path d="M16.2 21V9.5L20 11.5V21H16.2Z" fill="#16A34A"/>
+                        <path d="M20 21V14.2L23.5 14.2V21H20Z" fill="#14532D"/>
+                        <rect x="11" y="20.6" width="14" height="1.8" rx="0.9" fill="#14532D"/>
+                    </svg>
+                </div>
+                <div class="brand-copy">
+                    <h1>SANKET</h1>
+                    <p class="tagline">Your City, Your Voice.</p>
+                </div>
+            </div>
+
+            <div class="step-indicator">
+                <span id="step-badge-1" class="step-pill active">1. Account Details</span>
+                <span id="step-badge-2" class="step-pill">2. Mobile OTP Verification</span>
+            </div>
+        </header>
+
+        <section class="form-body">
+            <!-- Status Banner -->
+            <div id="reg-banner" class="status-banner" role="alert" aria-live="polite"></div>
+
+            <!-- STEP 1: Registration Details -->
+            <div id="details-step-view">
+                <div class="section-header">
+                    <h2>Create Your Account</h2>
+                    <p>Register with your mobile number to report and track municipal issues.</p>
+                </div>
+
+                <form id="register-form" novalidate>
+                    <!-- Full Name -->
+                    <div class="field-group">
+                        <div class="label-row">
+                            <label for="reg-name" class="field-label">Full Name</label>
+                        </div>
+                        <div class="input-shell">
+                            <span class="input-icon-left" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <input type="text" id="reg-name" class="form-input" placeholder="Enter your full name" autocomplete="name" required>
+                        </div>
+                        <p id="err-reg-name" class="field-error"></p>
+                    </div>
+
+                    <!-- Username -->
+                    <div class="field-group">
+                        <div class="label-row">
+                            <label for="reg-username" class="field-label">Username</label>
+                        </div>
+                        <div class="input-shell">
+                            <span class="input-icon-left" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+                                </svg>
+                            </span>
+                            <input type="text" id="reg-username" class="form-input" placeholder="Choose a unique username" autocomplete="username" required>
+                        </div>
+                        <p id="err-reg-username" class="field-error"></p>
+                    </div>
+
+                    <!-- 10-Digit Mobile Number -->
+                    <div class="field-group">
+                        <div class="label-row">
+                            <label for="reg-phone" class="field-label">Mobile Number (10 digits)</label>
+                            <span id="phone-count-badge" class="mode-badge">0/10 digits</span>
+                        </div>
+                        <div class="input-shell">
+                            <span class="input-icon-left" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                </svg>
+                            </span>
+                            <input type="text" id="reg-phone" class="form-input" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" autocomplete="tel" required>
+                        </div>
+                        <p id="err-reg-phone" class="field-error"></p>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="field-group">
+                        <div class="label-row">
+                            <label for="reg-email" class="field-label">Email Address</label>
+                        </div>
+                        <div class="input-shell">
+                            <span class="input-icon-left" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                    <polyline points="3,7 12,13 21,7"></polyline>
+                                </svg>
+                            </span>
+                            <input type="email" id="reg-email" class="form-input" placeholder="Enter your email address" autocomplete="email" required>
+                        </div>
+                        <p id="err-reg-email" class="field-error"></p>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="field-group">
+                        <div class="label-row">
+                            <label for="reg-password" class="field-label">Password</label>
+                        </div>
+                        <div class="input-shell">
+                            <span class="input-icon-left" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="reg-password" class="form-input has-toggle" placeholder="Create strong password" autocomplete="new-password" required>
+                            <button type="button" id="toggle-reg-password" class="eye-toggle-btn" aria-label="Show password">
+                                <svg id="eye-reg-pass" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="err-reg-password" class="field-error"></p>
+                    </div>
+
+                    <!-- Password Policy Checklist -->
+                    <div class="policy-box">
+                        <div class="policy-title">Password Policy</div>
+                        <div id="reg-rule-upper" class="policy-rule"><span class="policy-dot"></span>First character must be uppercase (A-Z)</div>
+                        <div id="reg-rule-len" class="policy-rule"><span class="policy-dot"></span>Minimum 9 characters</div>
+                        <div id="reg-rule-special" class="policy-rule"><span class="policy-dot"></span>At least one special character (@, #, $, %, &, !)</div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="field-group">
+                        <div class="label-row">
+                            <label for="reg-confirm" class="field-label">Confirm Password</label>
+                        </div>
+                        <div class="input-shell">
+                            <span class="input-icon-left" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <input type="password" id="reg-confirm" class="form-input has-toggle" placeholder="Re-enter your password" autocomplete="new-password" required>
+                            <button type="button" id="toggle-reg-confirm" class="eye-toggle-btn" aria-label="Show confirm password">
+                                <svg id="eye-reg-confirm" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="err-reg-confirm" class="field-error"></p>
+                    </div>
+
+                    <button type="submit" id="btn-send-otp" class="btn-primary">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span id="btn-send-otp-text">Send Verification OTP</span>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account? <a href="login.html">Login</a>
+                </div>
+            </div>
+
+            <!-- STEP 2: Mobile OTP Verification -->
+            <div id="otp-step-view">
+                <div class="otp-shield-wrap" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                </div>
+
+                <div class="otp-center-copy">
+                    <h2>Verify Mobile Number</h2>
+                    <p>Enter the 6-digit OTP sent to <strong id="otp-phone-display">+91 ----------</strong></p>
+                </div>
+
+                <form id="otp-verify-form" novalidate>
+                    <div class="otp-boxes-row">
+                        <input type="text" maxlength="1" inputmode="numeric" class="otp-digit-input" id="otp-1" aria-label="OTP digit 1">
+                        <input type="text" maxlength="1" inputmode="numeric" class="otp-digit-input" id="otp-2" aria-label="OTP digit 2">
+                        <input type="text" maxlength="1" inputmode="numeric" class="otp-digit-input" id="otp-3" aria-label="OTP digit 3">
+                        <input type="text" maxlength="1" inputmode="numeric" class="otp-digit-input" id="otp-4" aria-label="OTP digit 4">
+                        <input type="text" maxlength="1" inputmode="numeric" class="otp-digit-input" id="otp-5" aria-label="OTP digit 5">
+                        <input type="text" maxlength="1" inputmode="numeric" class="otp-digit-input" id="otp-6" aria-label="OTP digit 6">
+                    </div>
+
+                    <div class="otp-actions-row">
+                        <button type="button" id="btn-edit-details" class="text-link-btn muted">&larr; Edit Details</button>
+                        <span id="resend-countdown" class="timer-label">Resend OTP in <strong id="timer-sec">30</strong>s</span>
+                        <button type="button" id="btn-resend-otp" class="text-link-btn" style="display: none;">Resend OTP</button>
+                    </div>
+
+                    <button type="submit" id="btn-verify-otp" class="btn-primary">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span id="btn-verify-otp-text">Verify OTP &amp; Create Account</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Heads-Up Push Notification (Slides down from top edge like mobile SMS) -->
+    <div id="push-toast" class="push-toast" role="status" aria-live="polite">
+        <div class="push-app-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </div>
+        <div id="push-toast-body" class="push-content">
+            <div class="push-meta">
+                <span>Messages &bull; SANKET</span>
+                <span>now</span>
+            </div>
+            <div class="push-body">
+                Your verification code is <span id="sms-otp-display" class="push-code">------</span>
+            </div>
+        </div>
+        <button type="button" id="push-autofill-btn" class="push-fill-btn">Auto-fill</button>
+        <button type="button" id="push-close-btn" class="push-close-btn" aria-label="Dismiss notification">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            const MOBILE_REGEX = /^\d{10}$/;
+            const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,30}$/;
+
+            const EYE_OPEN_SVG = `
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            `;
+            const EYE_CLOSED_SVG = `
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+            `;
+
+            const regBanner = document.getElementById("reg-banner");
+            const detailsView = document.getElementById("details-step-view");
+            const otpView = document.getElementById("otp-step-view");
+            const stepBadge1 = document.getElementById("step-badge-1");
+            const stepBadge2 = document.getElementById("step-badge-2");
+
+            const regForm = document.getElementById("register-form");
+            const nameInput = document.getElementById("reg-name");
+            const usernameInput = document.getElementById("reg-username");
+            const phoneInput = document.getElementById("reg-phone");
+            const phoneBadge = document.getElementById("phone-count-badge");
+            const emailInput = document.getElementById("reg-email");
+            const passwordInput = document.getElementById("reg-password");
+            const confirmInput = document.getElementById("reg-confirm");
+
+            const sendOtpBtn = document.getElementById("btn-send-otp");
+            const sendOtpText = document.getElementById("btn-send-otp-text");
+
+            const otpForm = document.getElementById("otp-verify-form");
+            const otpInputs = Array.from(document.querySelectorAll(".otp-digit-input"));
+            const pushToast = document.getElementById("push-toast");
+            const pushToastBody = document.getElementById("push-toast-body");
+            const pushAutofillBtn = document.getElementById("push-autofill-btn");
+            const pushCloseBtn = document.getElementById("push-close-btn");
+            const smsOtpDisplay = document.getElementById("sms-otp-display");
+            const otpPhoneDisplay = document.getElementById("otp-phone-display");
+            const editDetailsBtn = document.getElementById("btn-edit-details");
+            const resendCountdown = document.getElementById("resend-countdown");
+            const timerSec = document.getElementById("timer-sec");
+            const resendOtpBtn = document.getElementById("btn-resend-otp");
+            const verifyOtpBtn = document.getElementById("btn-verify-otp");
+            const verifyOtpText = document.getElementById("btn-verify-otp-text");
+
+            let isSubmitting = false;
+            let currentOtpCode = "";
+            let timerInterval = null;
+            let toastHideTimer = null;
+            let pendingPayload = null;
+
+            function showBanner(msg, type) {
+                regBanner.textContent = msg;
+                regBanner.className = `status-banner visible ${type}`;
+            }
+
+            function clearBanner() {
+                regBanner.textContent = "";
+                regBanner.className = "status-banner";
+            }
+
+            function setFieldError(inputEl, errId, msg) {
+                const errEl = document.getElementById(errId);
+                if (msg) {
+                    inputEl.classList.add("is-invalid");
+                    errEl.textContent = msg;
+                    errEl.classList.add("visible");
+                } else {
+                    inputEl.classList.remove("is-invalid");
+                    errEl.textContent = "";
+                    errEl.classList.remove("visible");
+                }
+            }
+
+            function toggleVisibility(inputEl, svgEl, btnEl) {
+                const hidden = inputEl.type === "password";
+                inputEl.type = hidden ? "text" : "password";
+                svgEl.innerHTML = hidden ? EYE_OPEN_SVG : EYE_CLOSED_SVG;
+                btnEl.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
+            }
+
+            document.getElementById("toggle-reg-password").addEventListener("click", function () {
+                toggleVisibility(passwordInput, document.getElementById("eye-reg-pass"), this);
+            });
+
+            document.getElementById("toggle-reg-confirm").addEventListener("click", function () {
+                toggleVisibility(confirmInput, document.getElementById("eye-reg-confirm"), this);
+            });
+
+            // Strict numeric-only 10-digit enforcement on Mobile input
+            phoneInput.addEventListener("keydown", function (e) {
+                const allowed = [
+                    "Backspace", "Delete", "ArrowLeft", "ArrowRight", "Tab", "Home", "End", "Enter"
+                ].includes(e.key) || e.ctrlKey || e.metaKey;
+                if (allowed) return;
+                if (!/^\d$/.test(e.key)) {
+                    e.preventDefault();
+                    return;
+                }
+                const selLen = (phoneInput.selectionEnd || 0) - (phoneInput.selectionStart || 0);
+                if (phoneInput.value.length - selLen >= 10) {
+                    e.preventDefault();
+                }
+            });
+
+            phoneInput.addEventListener("input", function () {
+                const digits = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+                if (phoneInput.value !== digits) {
+                    phoneInput.value = digits;
+                }
+                phoneBadge.textContent = `${digits.length}/10 digits`;
+                phoneBadge.className = digits.length === 10 ? "mode-badge ready" : "mode-badge";
+                setFieldError(phoneInput, "err-reg-phone", "");
+                clearBanner();
+            });
+
+            function validatePasswordPolicy(password) {
+                const upperStart = password.length > 0 && /^[A-Z]/.test(password);
+                const minLen = password.length >= 9;
+                const hasSpecial = /[@#$%&!]/.test(password);
+
+                document.getElementById("reg-rule-upper").classList.toggle("passed", upperStart);
+                document.getElementById("reg-rule-len").classList.toggle("passed", minLen);
+                document.getElementById("reg-rule-special").classList.toggle("passed", hasSpecial);
+
+                if (!password) return "Password is required.";
+                if (!upperStart) return "First character of the password must be uppercase (A-Z).";
+                if (!minLen) return "Password must be at least 9 characters long.";
+                if (!hasSpecial) return "Password must contain at least one special character (@, #, $, %, &, !).";
+                return "";
+            }
+
+            nameInput.addEventListener("input", function () {
+                setFieldError(nameInput, "err-reg-name", "");
+                clearBanner();
+            });
+            usernameInput.addEventListener("input", function () {
+                setFieldError(usernameInput, "err-reg-username", "");
+                clearBanner();
+            });
+            emailInput.addEventListener("input", function () {
+                setFieldError(emailInput, "err-reg-email", "");
+                clearBanner();
+            });
+            passwordInput.addEventListener("input", function () {
+                const msg = validatePasswordPolicy(passwordInput.value);
+                setFieldError(passwordInput, "err-reg-password", passwordInput.value ? msg : "");
+                clearBanner();
+            });
+            confirmInput.addEventListener("input", function () {
+                setFieldError(confirmInput, "err-reg-confirm", "");
+                clearBanner();
+            });
+
+            function startResendTimer() {
+                clearInterval(timerInterval);
+                let remaining = 30;
+                timerSec.textContent = String(remaining);
+                resendCountdown.style.display = "inline";
+                resendOtpBtn.style.display = "none";
+
+                timerInterval = setInterval(function () {
+                    remaining -= 1;
+                    timerSec.textContent = String(remaining);
+                    if (remaining <= 0) {
+                        clearInterval(timerInterval);
+                        resendCountdown.style.display = "none";
+                        resendOtpBtn.style.display = "inline-block";
+                    }
+                }, 1000);
+            }
+
+            // Step 1 Submit: Validate all registration fields & Request OTP
+            regForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                if (isSubmitting) return;
+                clearBanner();
+
+                const name = nameInput.value.trim();
+                const username = usernameInput.value.trim();
+                const phone = phoneInput.value.trim();
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+                const confirmPassword = confirmInput.value;
+
+                let valid = true;
+                if (name.length < 2) {
+                    setFieldError(nameInput, "err-reg-name", "Please enter your full name (at least 2 characters).");
+                    valid = false;
+                } else {
+                    setFieldError(nameInput, "err-reg-name", "");
+                }
+
+                if (!USERNAME_REGEX.test(username)) {
+                    setFieldError(usernameInput, "err-reg-username", "Username must be 3-30 characters (letters, numbers, underscore only).");
+                    valid = false;
+                } else {
+                    setFieldError(usernameInput, "err-reg-username", "");
+                }
+
+                if (!MOBILE_REGEX.test(phone)) {
+                    setFieldError(phoneInput, "err-reg-phone", "Mobile number must contain exactly 10 digits.");
+                    valid = false;
+                } else {
+                    setFieldError(phoneInput, "err-reg-phone", "");
+                }
+
+                if (!EMAIL_REGEX.test(email)) {
+                    setFieldError(emailInput, "err-reg-email", "Please enter a valid email address.");
+                    valid = false;
+                } else {
+                    setFieldError(emailInput, "err-reg-email", "");
+                }
+
+                const pwError = validatePasswordPolicy(password);
+                if (pwError) {
+                    setFieldError(passwordInput, "err-reg-password", pwError);
+                    valid = false;
+                } else {
+                    setFieldError(passwordInput, "err-reg-password", "");
+                }
+
+                if (!confirmPassword || confirmPassword !== password) {
+                    setFieldError(confirmInput, "err-reg-confirm", "Passwords do not match.");
+                    valid = false;
+                } else {
+                    setFieldError(confirmInput, "err-reg-confirm", "");
+                }
+
+                if (!valid) return;
+
+                isSubmitting = true;
+                sendOtpBtn.disabled = true;
+                sendOtpBtn.classList.add("loading");
+                sendOtpText.textContent = "Sending OTP...";
+
+                try {
+                    const res = await fetch("/api/send-otp", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ name, username, phone, email })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.detail || "Unable to send verification OTP.");
+                    }
+
+                    currentOtpCode = data.otp;
+                    pendingPayload = { name, username, phone, email, password };
+
+                    otpPhoneDisplay.textContent = `+91 ${phone}`;
+                    otpInputs.forEach(function (box) { box.value = ""; });
+
+                    detailsView.style.display = "none";
+                    otpView.classList.add("active");
+                    stepBadge1.classList.remove("active");
+                    stepBadge1.classList.add("completed");
+                    stepBadge2.classList.add("active");
+
+                    startResendTimer();
+                    showBanner(data.message, "success");
+                    setTimeout(function () {
+                        showOtpNotification(currentOtpCode);
+                    }, 550);
+                    setTimeout(function () { otpInputs[0].focus(); }, 100);
+                } catch (err) {
+                    showBanner(err.message || "Failed to send OTP.", "error");
+                } finally {
+                    isSubmitting = false;
+                    sendOtpBtn.disabled = false;
+                    sendOtpBtn.classList.remove("loading");
+                    sendOtpText.textContent = "Send Verification OTP";
+                }
+            });
+
+            function hidePushToast() {
+                clearTimeout(toastHideTimer);
+                pushToast.classList.remove("visible");
+            }
+
+            async function showOtpNotification(code) {
+                smsOtpDisplay.textContent = code;
+                clearTimeout(toastHideTimer);
+                pushToast.classList.add("visible");
+
+                // Automatically slide notification back up after 12 seconds
+                toastHideTimer = setTimeout(hidePushToast, 12000);
+
+                // Also trigger native device/browser notification when permitted
+                if (typeof Notification !== "undefined") {
+                    try {
+                        let perm = Notification.permission;
+                        if (perm === "default") {
+                            perm = await Notification.requestPermission();
+                        }
+                        if (perm === "granted") {
+                            new Notification("Messages • SANKET", {
+                                body: `Your SANKET verification OTP is ${code}. Valid for 10 minutes.`
+                            });
+                        }
+                    } catch (_) {
+                        // Browser blocked native OS Notification API (e.g. non-HTTPS HTTP origin)
+                    }
+                }
+            }
+
+            function fillOtpFromNotification() {
+                if (!/^\d{6}$/.test(currentOtpCode)) return;
+                otpInputs.forEach(function (box, idx) {
+                    box.value = currentOtpCode[idx];
+                });
+                hidePushToast();
+                clearBanner();
+                otpInputs[5].focus();
+            }
+
+            pushToastBody.addEventListener("click", fillOtpFromNotification);
+            pushAutofillBtn.addEventListener("click", fillOtpFromNotification);
+            pushCloseBtn.addEventListener("click", hidePushToast);
+
+            // OTP 6-box UX (digits only, auto-advance, backspace, paste)
+            otpInputs.forEach(function (box, idx) {
+                box.addEventListener("keydown", function (e) {
+                    if (e.key === "Backspace" && !box.value && idx > 0) {
+                        otpInputs[idx - 1].focus();
+                    }
+                });
+
+                box.addEventListener("input", function () {
+                    const clean = box.value.replace(/\D/g, "");
+                    box.value = clean.slice(0, 1);
+                    if (box.value && idx < otpInputs.length - 1) {
+                        otpInputs[idx + 1].focus();
+                    }
+                });
+
+                box.addEventListener("paste", function (e) {
+                    e.preventDefault();
+                    const pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
+                    if (!pasted) return;
+                    pasted.split("").forEach(function (digit, i) {
+                        if (otpInputs[i]) otpInputs[i].value = digit;
+                    });
+                    const targetIdx = Math.min(pasted.length, 6) - 1;
+                    if (otpInputs[targetIdx]) otpInputs[targetIdx].focus();
+                });
+            });
+
+            editDetailsBtn.addEventListener("click", function () {
+                clearInterval(timerInterval);
+                hidePushToast();
+                clearBanner();
+                otpView.classList.remove("active");
+                detailsView.style.display = "block";
+                stepBadge2.classList.remove("active");
+                stepBadge1.classList.remove("completed");
+                stepBadge1.classList.add("active");
+            });
+
+            resendOtpBtn.addEventListener("click", async function () {
+                if (!pendingPayload || isSubmitting) return;
+                clearBanner();
+                resendOtpBtn.disabled = true;
+
+                try {
+                    const res = await fetch("/api/send-otp", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            name: pendingPayload.name,
+                            username: pendingPayload.username,
+                            phone: pendingPayload.phone,
+                            email: pendingPayload.email
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.detail || "Resend failed.");
+
+                    currentOtpCode = data.otp;
+                    otpInputs.forEach(function (box) { box.value = ""; });
+                    startResendTimer();
+                    showBanner("New 6-digit OTP sent to your mobile.", "success");
+                    setTimeout(function () {
+                        showOtpNotification(currentOtpCode);
+                    }, 500);
+                    otpInputs[0].focus();
+                } catch (err) {
+                    showBanner(err.message || "Could not resend OTP.", "error");
+                } finally {
+                    resendOtpBtn.disabled = false;
+                }
+            });
+
+            // Step 2 Submit: Verify OTP & Create Account
+            otpForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                if (isSubmitting || !pendingPayload) return;
+                clearBanner();
+
+                const otpValue = otpInputs.map(function (box) { return box.value.trim(); }).join("");
+                if (!/^\d{6}$/.test(otpValue)) {
+                    showBanner("Please enter all 6 digits of your mobile OTP.", "error");
+                    return;
+                }
+
+                isSubmitting = true;
+                verifyOtpBtn.disabled = true;
+                verifyOtpBtn.classList.add("loading");
+                verifyOtpText.textContent = "Verifying OTP...";
+
+                try {
+                    const res = await fetch("/api/verify-otp", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            name: pendingPayload.name,
+                            username: pendingPayload.username,
+                            phone: pendingPayload.phone,
+                            email: pendingPayload.email,
+                            password: pendingPayload.password,
+                            otp: otpValue
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.detail || "OTP verification failed.");
+                    }
+
+                    // Store non-sensitive Citizen profile in sessionStorage; NEVER store password
+                    sessionStorage.setItem("sanket_citizen_user", JSON.stringify(data.user));
+
+                    showBanner("Mobile verified & account created! Redirecting to login...", "success");
+                    clearInterval(timerInterval);
+
+                    setTimeout(function () {
+                        window.location.href = "login.html";
+                    }, 1000);
+                } catch (err) {
+                    showBanner(err.message || "Verification failed.", "error");
+                } finally {
+                    isSubmitting = false;
+                    verifyOtpBtn.disabled = false;
+                    verifyOtpBtn.classList.remove("loading");
+                    verifyOtpText.textContent = "Verify OTP & Create Account";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

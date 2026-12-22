@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#14532D">
+    <title>SANKET – Ward Officer Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #F8FAFC;
+            color: #0F172A;
+            display: flex;
+            justify-content: center;
+            padding: 20px 16px;
+        }
+        .shell {
+            width: 100%;
+            max-width: 1040px;
+            background: #FFFFFF;
+            border-radius: 26px;
+            box-shadow: 0 20px 45px -12px rgba(20, 83, 45, 0.14);
+            border: 1px solid #BBF7D0;
+            overflow: hidden;
+            align-self: flex-start;
+        }
+        .topbar {
+            background: linear-gradient(135deg, #0B3B21 0%, #14532D 65%, #16A34A 100%);
+            padding: 22px 20px;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .topbar h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.03em; }
+        .topbar span { font-size: 0.78rem; color: #DCFCE7; display: block; margin-top: 2px; }
+        .logout-btn {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .logout-btn:hover { background: rgba(255, 255, 255, 0.28); }
+        .content { padding: 22px 20px; }
+        .officer-card {
+            background: #F0FDF4;
+            border: 1px solid #86EFAC;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .dept-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #14532D;
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .officer-card h2 { font-size: 1.12rem; font-weight: 800; color: #0F172A; }
+        .officer-card p { font-size: 0.82rem; color: #475569; margin-top: 4px; }
+        .stats-box {
+            border: 1.5px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+            background: #FFFFFF;
+        }
+        .stats-box h3 { font-size: 1rem; font-weight: 800; color: #0F172A; margin-bottom: 6px; }
+        .stats-box p { font-size: 0.84rem; color: #475569; line-height: 1.5; }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+        .kpi-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748B;
+            margin-bottom: 4px;
+        }
+        .kpi-value {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #14532D;
+        }
+        .section-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .section-sub {
+            font-size: 0.8rem;
+            color: #64748B;
+        }
+        .refresh-btn {
+            border: 1px solid #BBF7D0;
+            background: #DCFCE7;
+            color: #14532D;
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .refresh-btn:hover { background: #BBF7D0; }
+
+        .cluster-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .cluster-card {
+            background: #F0FDF4;
+            border: 1.5px solid #BBF7D0;
+            border-radius: 14px;
+            padding: 14px;
+        }
+        .cluster-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #14532D;
+            margin-bottom: 6px;
+        }
+        .cluster-meta {
+            font-size: 0.78rem;
+            color: #334155;
+            line-height: 1.55;
+        }
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.71rem;
+            font-weight: 700;
+        }
+        .badge-green { background: #DCFCE7; color: #14532D; }
+        .badge-amber { background: #FEF3C7; color: #92400E; }
+        .badge-orange { background: #FFEDD5; color: #9A3412; }
+        .badge-red { background: #FEE2E2; color: #991B1B; }
+        .badge-slate { background: #E2E8F0; color: #334155; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            text-align: left;
+        }
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #E2E8F0;
+            vertical-align: top;
+        }
+        th {
+            background: #F8FAFC;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748B;
+            font-weight: 700;
+        }
+        tr:last-child td { border-bottom: none; }
+
+        .alert-list {
+            display: grid;
+            gap: 14px;
+        }
+        .alert-card {
+            border: 1.5px solid #BBF7D0;
+            border-radius: 16px;
+            padding: 16px;
+            background: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(20, 83, 45, 0.04);
+        }
+        .alert-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .alert-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #0F172A;
+        }
+        .alert-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .flow-diagram {
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+        .flow-disclaimer {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #16A34A;
+            margin-bottom: 6px;
+        }
+        .flow-nodes {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #14532D;
+        }
+        .flow-node {
+            background: #FFFFFF;
+            border: 1px solid #86EFAC;
+            border-radius: 8px;
+            padding: 4px 10px;
+        }
+        .flow-arrow { color: #16A34A; font-weight: 800; }
+        .alert-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 8px;
+            font-size: 0.78rem;
+            color: #475569;
+            margin-bottom: 10px;
+        }
+        .alert-explanation {
+            font-size: 0.82rem;
+            color: #334155;
+            background: #F8FAFC;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .investigation-panel {
+            border-top: 1px solid #E2E8F0;
+            padding-top: 12px;
+            display: grid;
+            gap: 10px;
+        }
+        .action-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .status-select {
+            padding: 7px 10px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #0F172A;
+            background: #FFFFFF;
+        }
+        .notes-input {
+            width: 100%;
+            min-height: 62px;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            font-family: inherit;
+            font-size: 0.8rem;
+            resize: vertical;
+        }
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+        }
+        .field-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .text-input {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            font-family: inherit;
+            font-size: 0.8rem;
+            color: #0F172A;
+            background: #FFFFFF;
+        }
+        .seen-alert-box {
+            border-radius: 12px;
+            padding: 11px 13px;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .seen-alert-box.fresh { background: #DCFCE7; border: 1.5px solid #16A34A; color: #14532D; }
+        .seen-alert-box.preserved { background: #F0FDF4; border: 1px solid #86EFAC; color: #14532D; }
+        .stage-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 6px;
+            margin: 10px 0 14px;
+        }
+        .stage-chip {
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 7px 9px;
+            font-size: 0.72rem;
+            background: #F8FAFC;
+            color: #64748B;
+        }
+        .stage-chip.completed { background: #F0FDF4; border-color: #86EFAC; color: #14532D; }
+        .stage-chip.current { background: #DCFCE7; border-color: #16A34A; color: #14532D; font-weight: 700; }
+        .stage-chip.delayed { background: #FEF3C7; border-color: #F59E0B; color: #92400E; font-weight: 700; }
+        .btn-primary-sm, .btn-outline-sm {
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-primary-sm {
+            border: none;
+            background: #16A34A;
+            color: #FFFFFF;
+        }
+        .btn-primary-sm:hover { background: #14532D; }
+        .btn-outline-sm {
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0F172A;
+        }
+        .btn-outline-sm:hover { background: #F1F5F9; }
+        .empty-state {
+            font-size: 0.82rem;
+            color: #64748B;
+            padding: 14px;
+            border: 1px dashed #CBD5E1;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            width: 100%;
+            max-width: 680px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #BBF7D0;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+        }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .modal-close {
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            border-radius: 10px;
+            padding: 5px 11px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div>
+                <h1>SANKET Ward Officer</h1>
+                <span>Municipal Redressal &amp; ProblemChain Intelligence</span>
+            </div>
+            <button type="button" id="btn-officer-logout" class="logout-btn">Logout</button>
+        </header>
+
+        <section class="content">
+            <div class="officer-card">
+                <span id="officer-dept" class="dept-pill">Department: Loading...</span>
+                <h2 id="officer-name">Verifying Officer...</h2>
+                <p id="officer-meta">Checking RBAC permissions...</p>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Assigned Complaints</div>
+                    <div id="kpi-total-assigned" class="kpi-value">-</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Nearby Clusters</div>
+                    <div id="kpi-cluster-count" class="kpi-value">-</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Similar Complaints</div>
+                    <div id="kpi-similar-count" class="kpi-value">-</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">ProblemChain Alerts</div>
+                    <div id="kpi-alert-count" class="kpi-value">-</div>
+                </div>
+            </div>
+
+            <div class="stats-box">
+                <div class="section-header-row">
+                    <div>
+                        <h3>Departmental Complaint Queue &amp; Live SEEN Accountability</h3>
+                        <p class="section-sub">Viewing list does not mark complaints SEEN. Click <strong>Open &amp; Inspect</strong> to view details, trigger automatic SEEN, assign workers, and update 9-stage progress.</p>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <select id="queue-status-filter" class="status-select" aria-label="Filter queue by status">
+                            <option value="ALL">All Statuses</option>
+                            <option value="UNSEEN">Unseen Only</option>
+                            <option value="Seen">Seen</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Work in Progress">Work in Progress</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                        <button type="button" id="btn-refresh-queue" class="refresh-btn">Refresh Queue</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Category &amp; Ward</th>
+                                <th>Severity &amp; SLA</th>
+                                <th>Lifecycle Stage</th>
+                                <th>SEEN Status &amp; Timestamp</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queue-table-body">
+                            <tr><td colspan="6" style="text-align:center; color:#64748B;">Loading departmental complaint queue...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="stats-box">
+                <div class="section-header-row">
+                    <div>
+                        <h3>Nearby Complaint Clusters &amp; Similar Complaints</h3>
+                        <p id="officer-queue-summary" class="section-sub">Loading departmental clusters and similar issues...</p>
+                    </div>
+                    <button type="button" id="btn-refresh-intel" class="refresh-btn">Refresh Intelligence</button>
+                </div>
+
+                <div id="clusters-container" class="cluster-grid"></div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Issue Category</th>
+                                <th>Ward &amp; Location</th>
+                                <th>Submission Date</th>
+                                <th>Status</th>
+                                <th>Related Complaints</th>
+                            </tr>
+                        </thead>
+                        <tbody id="similar-table-body">
+                            <tr><td colspan="6" style="text-align:center; color:#64748B;">Loading similar complaint records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="stats-box">
+                <div class="section-header-row">
+                    <div>
+                        <h3>ProblemChain Cross-Department Root-Cause Alerts</h3>
+                        <p class="section-sub">Potential multi-department cause-and-effect patterns detected from nearby citizen reports for verification.</p>
+                    </div>
+                </div>
+                <div id="alerts-container" class="alert-list">
+                    <div class="empty-state">Checking ProblemChain patterns...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="related-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="modal-title" style="font-size:1rem; font-weight:800; color:#14532D;">Related Complaints</h3>
+                <button type="button" id="btn-close-modal" class="modal-close">Close</button>
+            </div>
+            <div id="modal-body" style="display:grid; gap:10px; font-size:0.82rem;"></div>
+        </div>
+    </div>
+
+    <div id="inspect-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inspect-modal-title">
+        <div class="modal-card" style="max-width:780px;">
+            <div class="modal-head">
+                <div>
+                    <h3 id="inspect-modal-title" style="font-size:1.05rem; font-weight:800; color:#14532D;">Complaint Inspection &amp; Progress</h3>
+                    <div id="inspect-modal-sub" style="font-size:0.76rem; color:#64748B;">Loading complaint record...</div>
+                </div>
+                <button type="button" id="btn-close-inspect" class="modal-close">Close</button>
+            </div>
+            <div id="inspect-modal-body" style="display:grid; gap:12px; font-size:0.82rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            function escapeHtml(val) {
+                return String(val == null ? "" : val)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function severityBadgeClass(sev) {
+                const s = String(sev || "").toLowerCase();
+                if (s === "critical") return "badge-red";
+                if (s === "high") return "badge-orange";
+                if (s === "medium") return "badge-amber";
+                return "badge-green";
+            }
+
+            function statusBadgeClass(st) {
+                const s = String(st || "").toLowerCase();
+                if (s === "resolved") return "badge-green";
+                if (s === "under investigation") return "badge-amber";
+                return "badge-slate";
+            }
+
+            function renderClusters(clusters, thresholdKm) {
+                const container = document.getElementById("clusters-container");
+                if (!clusters || !clusters.length) {
+                    container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No concentrated clusters (&ge;2 similar nearby complaints within ${escapeHtml(thresholdKm)} km) detected yet.</div>`;
+                    return;
+                }
+                container.innerHTML = clusters.map(function (c) {
+                    return `
+                        <div class="cluster-card">
+                            <div class="cluster-title">${escapeHtml(c.cluster_label)}</div>
+                            <div class="cluster-meta">
+                                <div><strong>Issue:</strong> ${escapeHtml(c.category)}</div>
+                                <div><strong>Related Complaints:</strong> ${escapeHtml(c.related_count)}</div>
+                                <div><strong>Department:</strong> ${escapeHtml(c.department)}</div>
+                                <div style="margin-top:6px;"><span class="badge-pill badge-green">${escapeHtml(c.status_summary)}</span></div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            function renderSimilarTable(items) {
+                const tbody = document.getElementById("similar-table-body");
+                if (!items || !items.length) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748B;">No similar complaint pairs detected in your jurisdiction yet.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = items.map(function (item) {
+                    return `
+                        <tr>
+                            <td><strong>${escapeHtml(item.ticket_number)}</strong></td>
+                            <td>${escapeHtml(item.category)}</td>
+                            <td>${escapeHtml(item.ward)} &bull; ${escapeHtml(item.landmark)}</td>
+                            <td>${escapeHtml(item.created_at || "-")}</td>
+                            <td><span class="badge-pill badge-slate">${escapeHtml(item.status)}</span></td>
+                            <td><strong>${escapeHtml(item.related_count)}</strong> similar</td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            function renderFlowNodes(flowChain) {
+                const parts = String(flowChain || "").split("->").map(function (p) { return p.trim(); }).filter(Boolean);
+                if (!parts.length) return "";
+                return parts.map(function (part, idx) {
+                    const node = `<span class="flow-node">${escapeHtml(part)}</span>`;
+                    return idx < parts.length - 1 ? node + `<span class="flow-arrow" aria-hidden="true">&rarr;</span>` : node;
+                }).join("");
+            }
+
+            function renderAlerts(alerts) {
+                const container = document.getElementById("alerts-container");
+                if (!alerts || !alerts.length) {
+                    container.innerHTML = `<div class="empty-state">No cross-department ProblemChain root-cause alerts detected for your department right now.</div>`;
+                    return;
+                }
+
+                container.innerHTML = alerts.map(function (alert) {
+                    const alertStatus = alert.status || "Open";
+                    const ticketsStr = (alert.related_tickets || []).join(", ");
+                    return `
+                        <article class="alert-card" data-alert-id="${escapeHtml(alert.id)}">
+                            <div class="alert-top">
+                                <div>
+                                    <div class="alert-title">${escapeHtml(alert.root_cause_title)}</div>
+                                    <div style="font-size:0.76rem; color:#64748B; margin-top:2px;">
+                                        Primary: <strong>${escapeHtml(alert.primary_category)}</strong> &bull; Secondary: <strong>${escapeHtml(alert.secondary_category)}</strong>
+                                    </div>
+                                </div>
+                                <div class="alert-badges">
+                                    <span class="badge-pill ${severityBadgeClass(alert.severity)}">Severity: ${escapeHtml(alert.severity)}</span>
+                                    <span class="badge-pill badge-green">Confidence: ${escapeHtml(alert.confidence || "Possible")}</span>
+                                    <span class="badge-pill ${statusBadgeClass(alertStatus)}" data-role="status-pill">${escapeHtml(alertStatus)}</span>
+                                </div>
+                            </div>
+
+                            <div class="flow-diagram">
+                                <div class="flow-disclaimer">Detected Possible Relationship (Requires Officer Verification)</div>
+                                <div class="flow-nodes">${renderFlowNodes(alert.flow_chain || `${alert.primary_category} -> ${alert.secondary_category} -> Possible Infrastructure Risk`)}</div>
+                            </div>
+
+                            <div class="alert-meta-grid">
+                                <div><strong>Affected Location:</strong> ${escapeHtml(alert.ward)}</div>
+                                <div><strong>Departments Involved:</strong> ${escapeHtml(alert.primary_category)} &amp; ${escapeHtml(alert.secondary_category)}</div>
+                                <div><strong>Detected At:</strong> ${escapeHtml(alert.created_at || "-")}</div>
+                                <div><strong>Related IDs:</strong> ${escapeHtml(ticketsStr || "-")}</div>
+                            </div>
+
+                            <div class="alert-explanation">
+                                <strong>Evidence Explanation:</strong> ${escapeHtml(alert.explanation)}
+                                ${alert.recommended_action ? `<div style="margin-top:6px;"><strong>Suggested Inspection:</strong> ${escapeHtml(alert.recommended_action)}</div>` : ""}
+                            </div>
+
+                            <div class="investigation-panel">
+                                <div class="action-row">
+                                    <button type="button" class="btn-outline-sm btn-view-related" data-alert-id="${escapeHtml(alert.id)}">View Related Complaints (${escapeHtml((alert.related_tickets || []).length)})</button>
+                                    <select class="status-select" aria-label="Investigation Status" data-role="status-select">
+                                        <option value="Open" ${alertStatus === "Open" ? "selected" : ""}>Open</option>
+                                        <option value="Under Investigation" ${alertStatus === "Under Investigation" ? "selected" : ""}>Under Investigation</option>
+                                        <option value="Resolved" ${alertStatus === "Resolved" ? "selected" : ""}>Resolved</option>
+                                    </select>
+                                    <button type="button" class="btn-outline-sm btn-quick-investigate" data-alert-id="${escapeHtml(alert.id)}">Mark Under Investigation</button>
+                                    <button type="button" class="btn-outline-sm btn-quick-resolve" data-alert-id="${escapeHtml(alert.id)}">Mark Resolved</button>
+                                </div>
+                                <textarea class="notes-input" placeholder="Enter officer investigation findings, root-cause verification notes, or field team dispatch details..." data-role="notes-input">${escapeHtml(alert.investigation_notes || "")}</textarea>
+                                <div class="action-row" style="justify-content:space-between;">
+                                    <span style="font-size:0.75rem; color:#15803D;" data-role="save-feedback"></span>
+                                    <button type="button" class="btn-primary-sm btn-save-investigation" data-alert-id="${escapeHtml(alert.id)}">Save Investigation Update</button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            }
+
+            async function submitInvestigation(alertId, statusValue, notesValue, cardEl) {
+                const feedback = cardEl.querySelector('[data-role="save-feedback"]');
+                feedback.textContent = "Saving investigation update...";
+                try {
+                    const res = await fetch(`/api/officer/problemchain/${encodeURIComponent(alertId)}/investigate`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            status: statusValue,
+                            investigation_notes: notesValue
+                        })
+                    });
+                    if (res.status === 401 || res.status === 403) {
+                        window.location.href = "/officer-login";
+                        return;
+                    }
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.detail || "Unable to update alert.");
+                    }
+                    const selectEl = cardEl.querySelector('[data-role="status-select"]');
+                    const pillEl = cardEl.querySelector('[data-role="status-pill"]');
+                    selectEl.value = data.alert.status;
+                    pillEl.textContent = data.alert.status;
+                    pillEl.className = `badge-pill ${statusBadgeClass(data.alert.status)}`;
+                    feedback.textContent = "Investigation status and notes saved.";
+                } catch (err) {
+                    feedback.textContent = err.message || "Update failed.";
+                }
+            }
+
+            async function openRelatedModal(alertId) {
+                const modal = document.getElementById("related-modal");
+                const modalBody = document.getElementById("modal-body");
+                modalBody.innerHTML = `<div class="empty-state">Loading related complaints...</div>`;
+                modal.classList.add("open");
+                try {
+                    const res = await fetch(`/api/officer/problemchain/${encodeURIComponent(alertId)}/complaints`);
+                    if (res.status === 401 || res.status === 403) {
+                        window.location.href = "/officer-login";
+                        return;
+                    }
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.detail || "Failed to load related complaints.");
+                    }
+                    document.getElementById("modal-title").textContent = `${data.alert.root_cause_title} (${data.alert.ward})`;
+                    const rows = data.complaints || [];
+                    if (!rows.length) {
+                        modalBody.innerHTML = `<div class="empty-state">No complaint records linked to this alert.</div>`;
+                        return;
+                    }
+                    modalBody.innerHTML = rows.map(function (c) {
+                        return `
+                            <div style="border:1px solid #E2E8F0; border-radius:12px; padding:12px; background:#F8FAFC;">
+                                <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                                    <strong>${escapeHtml(c.ticket_number)} &bull; ${escapeHtml(c.category)}</strong>
+                                    <span class="badge-pill badge-green">${escapeHtml(c.status)}</span>
+                                </div>
+                                <div style="color:#475569; margin-bottom:4px;"><strong>Location:</strong> ${escapeHtml(c.ward)} &bull; ${escapeHtml(c.landmark)} (${escapeHtml(c.gps_lat)}, ${escapeHtml(c.gps_lng)})</div>
+                                <div style="color:#0F172A; line-height:1.45;">${escapeHtml(c.raw_text)}</div>
+                            </div>
+                        `;
+                    }).join("");
+                } catch (err) {
+                    modalBody.innerHTML = `<div class="empty-state">${escapeHtml(err.message || "Error loading details.")}</div>`;
+                }
+            }
+
+            async function loadIntelligence() {
+                try {
+                    const res = await fetch("/api/officer/intelligence");
+                    if (res.status === 401 || res.status === 403) {
+                        window.location.href = "/officer-login";
+                        return;
+                    }
+                    if (!res.ok) return;
+                    const intel = await res.json();
+                    document.getElementById("kpi-cluster-count").textContent = String((intel.clusters || []).length);
+                    document.getElementById("kpi-similar-count").textContent = String((intel.similar_complaints || []).length);
+                    document.getElementById("kpi-alert-count").textContent = String((intel.problemchain_alerts || []).length);
+                    renderClusters(intel.clusters || [], intel.distance_threshold_km || 1.5);
+                    renderSimilarTable(intel.similar_complaints || []);
+                    renderAlerts(intel.problemchain_alerts || []);
+                } catch (_) {
+                    // Keep dashboard resilient on transient fetch issues
+                }
+            }
+
+            let assignedComplaints = [];
+            let activeInspectId = null;
+            let uploadedResolutionPhotoUrl = "";
+
+            function renderQueueTable() {
+                const tbody = document.getElementById("queue-table-body");
+                const filterVal = document.getElementById("queue-status-filter").value;
+                const filtered = assignedComplaints.filter(function (c) {
+                    if (filterVal === "ALL") return true;
+                    if (filterVal === "UNSEEN") return !c.seen_at;
+                    return c.status === filterVal;
+                });
+
+                if (!filtered.length) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748B;">No complaints matching this filter in your department queue.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map(function (c) {
+                    const sla = c.sla_status || {};
+                    const seenHtml = c.seen_at
+                        ? `<span class="badge-pill badge-green">SEEN</span><div style="font-size:0.72rem; color:#14532D; margin-top:3px;">${escapeHtml(c.seen_at)}</div>`
+                        : `<span class="badge-pill badge-amber">Unseen</span><div style="font-size:0.72rem; color:#64748B; margin-top:3px;">Opens mark SEEN</div>`;
+                    const delayTag = sla.is_delayed
+                        ? `<div style="margin-top:4px;"><span class="badge-pill badge-red">SLA Delayed</span></div>`
+                        : (sla.unviewed_24h ? `<div style="margin-top:4px;"><span class="badge-pill badge-amber">24h Unviewed</span></div>` : "");
+                    return `
+                        <tr>
+                            <td><strong>${escapeHtml(c.ticket_number)}</strong><div style="font-size:0.71rem; color:#64748B;">${escapeHtml(c.created_at || "")}</div></td>
+                            <td><strong>${escapeHtml(c.category)}</strong><div style="font-size:0.73rem; color:#475569;">${escapeHtml(c.ward)} &bull; ${escapeHtml(c.landmark)}</div></td>
+                            <td><span class="badge-pill ${severityBadgeClass(c.severity)}">${escapeHtml(c.severity)}</span>${delayTag}</td>
+                            <td><span class="badge-pill ${statusBadgeClass(c.status)}">${escapeHtml(c.status)}</span>${c.assigned_worker ? `<div style="font-size:0.71rem; color:#475569; margin-top:3px;">Worker: ${escapeHtml(c.assigned_worker)}</div>` : ""}</td>
+                            <td>${seenHtml}</td>
+                            <td><button type="button" class="btn-primary-sm btn-open-complaint" data-complaint-id="${escapeHtml(c.id)}">Open &amp; Inspect</button></td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            function renderInspectModalContent(data) {
+                const c = data.complaint;
+                const timeline = data.timeline || c.timeline || [];
+                const history = data.history || [];
+                const body = document.getElementById("inspect-modal-body");
+
+                document.getElementById("inspect-modal-title").textContent = `${c.ticket_number} — ${c.category}`;
+                document.getElementById("inspect-modal-sub").textContent = `Department: ${c.department} • Ward: ${c.ward} • Current Stage: ${c.status}`;
+                uploadedResolutionPhotoUrl = c.resolution_photo_url || "";
+
+                const seenBanner = data.newly_marked_seen
+                    ? `<div class="seen-alert-box fresh"><strong>First Inspection — Marked SEEN Automatically!</strong><span>SEEN at ${escapeHtml(c.seen_at)} by ${escapeHtml(c.seen_by_officer_name || "Officer")} &bull; Citizen notified</span></div>`
+                    : `<div class="seen-alert-box preserved"><strong>Original SEEN Timestamp Preserved</strong><span>First viewed by ${escapeHtml(c.seen_by_officer_name || "Officer")} (${escapeHtml(c.seen_by_department || c.department)}) at ${escapeHtml(c.seen_at || "-")}</span></div>`;
+
+                const timelineHtml = `
+                    <div>
+                        <div class="field-label">9-Stage Accountability Lifecycle</div>
+                        <div class="stage-strip">
+                            ${timeline.map(function (st) {
+                                return `
+                                    <div class="stage-chip ${escapeHtml(st.state)}">
+                                        <div><strong>${escapeHtml(st.step)}. ${escapeHtml(st.stage)}</strong></div>
+                                        <div style="margin-top:2px;">${st.timestamp ? escapeHtml(st.timestamp) : "Pending"}</div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+                `;
+
+                const currentStageOptions = ["Seen", "Under Review", "Work in Progress", "Resolved", "Closed"].map(function (st) {
+                    const selected = c.status === st ? "selected" : "";
+                    return `<option value="${escapeHtml(st)}" ${selected}>${escapeHtml(st)}</option>`;
+                }).join("");
+
+                const historyHtml = history.length
+                    ? history.slice().reverse().slice(0, 8).map(function (h) {
+                        return `<div style="padding:6px 8px; border-bottom:1px solid #E2E8F0; font-size:0.75rem;"><strong>[${escapeHtml(h.stage_name)}]</strong> ${escapeHtml(h.notes)} <span style="color:#64748B;">(${escapeHtml(h.actor_name)} &bull; ${escapeHtml(h.created_at)})</span></div>`;
+                    }).join("")
+                    : `<div style="font-size:0.75rem; color:#64748B;">No audit events recorded yet.</div>`;
+
+                body.innerHTML = `
+                    ${seenBanner}
+
+                    <div class="alert-meta-grid" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:10px 12px;">
+                        <div><strong>Citizen:</strong> ${escapeHtml(c.citizen_name)} (${escapeHtml(c.citizen_phone)})</div>
+                        <div><strong>Ward &amp; Landmark:</strong> ${escapeHtml(c.ward)} &bull; ${escapeHtml(c.landmark)}</div>
+                        <div><strong>Coordinates:</strong> ${escapeHtml(c.gps_lat)}, ${escapeHtml(c.gps_lng)}</div>
+                        <div><strong>Severity:</strong> ${escapeHtml(c.severity)}</div>
+                    </div>
+
+                    <div class="alert-explanation" style="margin-bottom:0;">
+                        <div><strong>Citizen Description:</strong> ${escapeHtml(c.raw_text)}</div>
+                        ${c.photo_url ? `<div style="margin-top:8px;"><img src="${escapeHtml(c.photo_url)}" alt="Citizen evidence photo" style="max-width:260px; max-height:180px; border-radius:10px; border:1px solid #CBD5E1; object-fit:cover;"></div>` : ""}
+                    </div>
+
+                    ${timelineHtml}
+
+                    <form id="officer-progress-form" style="border:1.5px solid #BBF7D0; background:#F0FDF4; border-radius:14px; padding:14px; display:grid; gap:10px;">
+                        <div style="font-size:0.88rem; font-weight:800; color:#14532D;">Update Progress, Worker Assignment &amp; Resolution</div>
+                        <div class="form-grid-2">
+                            <div>
+                                <label class="field-label" for="upd-status">Lifecycle Status</label>
+                                <select id="upd-status" class="status-select" style="width:100%;">${currentStageOptions}</select>
+                            </div>
+                            <div>
+                                <label class="field-label" for="upd-worker">Assigned Field Worker</label>
+                                <input id="upd-worker" type="text" class="text-input" placeholder="e.g., Ramesh K. (Maintenance Crew)" value="${escapeHtml(c.assigned_worker || "")}">
+                            </div>
+                            <div>
+                                <label class="field-label" for="upd-worker-phone">Worker Phone (10 digits)</label>
+                                <input id="upd-worker-phone" type="text" class="text-input" maxlength="10" placeholder="98XXXXXXXX" value="${escapeHtml(c.worker_phone || "")}">
+                            </div>
+                            <div>
+                                <label class="field-label" for="upd-work-started">Work Started Time</label>
+                                <input id="upd-work-started" type="text" class="text-input" placeholder="YYYY-MM-DD HH:MM:SS (auto if empty)" value="${escapeHtml(c.work_started_at || "")}">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="field-label" for="upd-remarks">Officer Remarks</label>
+                            <textarea id="upd-remarks" class="notes-input" placeholder="Inspection observations or review notes...">${escapeHtml(c.officer_remarks || "")}</textarea>
+                        </div>
+                        <div>
+                            <label class="field-label" for="upd-resolution-notes">Resolution Notes / Completion Details</label>
+                            <textarea id="upd-resolution-notes" class="notes-input" placeholder="Work completed, materials used, or verification summary...">${escapeHtml(c.resolution_notes || "")}</textarea>
+                        </div>
+                        <div>
+                            <label class="field-label" for="upd-res-photo">Resolution Evidence Photo (Optional, JPG/PNG/WEBP &le; 5MB)</label>
+                            <input id="upd-res-photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="text-input">
+                            <div id="upd-res-photo-status" style="font-size:0.74rem; color:#15803D; margin-top:4px;">
+                                ${c.resolution_photo_url ? `Current resolution proof uploaded: <a href="${escapeHtml(c.resolution_photo_url)}" target="_blank">View Photo</a>` : ""}
+                            </div>
+                        </div>
+                        <div class="action-row" style="justify-content:space-between;">
+                            <span id="upd-feedback" style="font-size:0.76rem; font-weight:700; color:#14532D;"></span>
+                            <button type="submit" id="btn-save-progress" class="btn-primary-sm">Save Live Progress Update</button>
+                        </div>
+                    </form>
+
+                    <div>
+                        <div class="field-label">Audit History Log</div>
+                        <div style="border:1px solid #E2E8F0; border-radius:10px; max-height:170px; overflow-y:auto; background:#FFFFFF;">
+                            ${historyHtml}
+                        </div>
+                    </div>
+                `;
+            }
+
+            async function openComplaintInspector(complaintId) {
+                activeInspectId = complaintId;
+                const modal = document.getElementById("inspect-modal");
+                const body = document.getElementById("inspect-modal-body");
+                body.innerHTML = `<div class="empty-state">Opening complaint &amp; recording SEEN status...</div>`;
+                modal.classList.add("open");
+
+                try {
+                    const res = await fetch(`/api/officer/complaints/${encodeURIComponent(complaintId)}`);
+                    if (res.status === 401 || res.status === 403) {
+                        window.location.href = "/officer-login";
+                        return;
+                    }
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.detail || "Unable to load complaint details.");
+                    }
+                    renderInspectModalContent(data);
+                    await refreshQueueOnly();
+                } catch (err) {
+                    body.innerHTML = `<div class="empty-state">${escapeHtml(err.message || "Error loading complaint.")}</div>`;
+                }
+            }
+
+            async function refreshQueueOnly() {
+                const res = await fetch("/api/officer/dashboard-data");
+                if (!res.ok) return;
+                const data = await res.json();
+                assignedComplaints = data.complaints || [];
+                document.getElementById("kpi-total-assigned").textContent = String(data.total_assigned || 0);
+                renderQueueTable();
+            }
+
+            async function loadOfficerDashboard() {
+                try {
+                    const res = await fetch("/api/officer/dashboard-data");
+                    if (!res.ok) {
+                        window.location.href = "/officer-login";
+                        return;
+                    }
+                    const data = await res.json();
+                    const officer = data.officer;
+                    assignedComplaints = data.complaints || [];
+                    document.getElementById("officer-dept").textContent = `Department: ${data.department}`;
+                    document.getElementById("officer-name").textContent = officer.name;
+                    document.getElementById("officer-meta").textContent = `@${officer.username} • ${officer.email}`;
+                    document.getElementById("kpi-total-assigned").textContent = String(data.total_assigned || 0);
+                    document.getElementById("officer-queue-summary").textContent =
+                        `Department: ${data.department} • Proximity clustering threshold: ${data.cluster_threshold_km || 1.5} km`;
+                    renderQueueTable();
+                    await loadIntelligence();
+                } catch (_) {
+                    window.location.href = "/officer-login";
+                }
+            }
+
+            document.getElementById("queue-table-body").addEventListener("click", function (ev) {
+                const btn = ev.target.closest(".btn-open-complaint");
+                if (!btn) return;
+                const id = btn.getAttribute("data-complaint-id");
+                if (id) openComplaintInspector(id);
+            });
+
+            document.getElementById("queue-status-filter").addEventListener("change", renderQueueTable);
+            document.getElementById("btn-refresh-queue").addEventListener("click", refreshQueueOnly);
+
+            document.getElementById("inspect-modal-body").addEventListener("change", async function (ev) {
+                if (ev.target.id !== "upd-res-photo") return;
+                const file = ev.target.files && ev.target.files[0];
+                const statusEl = document.getElementById("upd-res-photo-status");
+                if (!file) return;
+                if (file.size > 5 * 1024 * 1024) {
+                    statusEl.textContent = "File exceeds 5 MB limit.";
+                    statusEl.style.color = "#DC2626";
+                    return;
+                }
+                statusEl.textContent = "Uploading resolution evidence...";
+                statusEl.style.color = "#15803D";
+                const reader = new FileReader();
+                reader.onload = async function () {
+                    try {
+                        const res = await fetch("/api/officer/upload-resolution-photo", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ image_base64: reader.result, filename: file.name })
+                        });
+                        const data = await res.json();
+                        if (!res.ok) throw new Error(data.detail || "Upload failed");
+                        uploadedResolutionPhotoUrl = data.url;
+                        statusEl.textContent = `Uploaded: ${data.filename}`;
+                    } catch (err) {
+                        statusEl.textContent = err.message || "Resolution photo upload failed.";
+                        statusEl.style.color = "#DC2626";
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById("inspect-modal-body").addEventListener("submit", async function (ev) {
+                if (ev.target.id !== "officer-progress-form" || !activeInspectId) return;
+                ev.preventDefault();
+                const saveBtn = document.getElementById("btn-save-progress");
+                const feedback = document.getElementById("upd-feedback");
+                if (saveBtn.disabled) return;
+
+                saveBtn.disabled = true;
+                feedback.textContent = "Saving update to SQLite...";
+                feedback.style.color = "#14532D";
+
+                try {
+                    const res = await fetch(`/api/officer/complaints/${encodeURIComponent(activeInspectId)}/update`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            status: document.getElementById("upd-status").value,
+                            assigned_worker: document.getElementById("upd-worker").value,
+                            worker_phone: document.getElementById("upd-worker-phone").value,
+                            work_started_at: document.getElementById("upd-work-started").value,
+                            officer_remarks: document.getElementById("upd-remarks").value,
+                            resolution_notes: document.getElementById("upd-resolution-notes").value,
+                            resolution_photo_url: uploadedResolutionPhotoUrl
+                        })
+                    });
+                    if (res.status === 401 || res.status === 403) {
+                        window.location.href = "/officer-login";
+                        return;
+                    }
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.detail || "Failed to update complaint.");
+                    }
+                    renderInspectModalContent({
+                        complaint: data.complaint,
+                        timeline: data.timeline,
+                        history: data.history,
+                        newly_marked_seen: false
+                    });
+                    document.getElementById("upd-feedback").textContent = data.message || "Progress updated!";
+                    await refreshQueueOnly();
+                } catch (err) {
+                    feedback.textContent = err.message || "Update failed.";
+                    feedback.style.color = "#DC2626";
+                } finally {
+                    const currentBtn = document.getElementById("btn-save-progress");
+                    if (currentBtn) currentBtn.disabled = false;
+                }
+            });
+
+            document.getElementById("btn-close-inspect").addEventListener("click", function () {
+                document.getElementById("inspect-modal").classList.remove("open");
+            });
+            document.getElementById("inspect-modal").addEventListener("click", function (ev) {
+                if (ev.target === this) this.classList.remove("open");
+            });
+
+            document.getElementById("alerts-container").addEventListener("click", function (ev) {
+                const btn = ev.target.closest("button");
+                if (!btn) return;
+                const alertId = btn.getAttribute("data-alert-id");
+                const cardEl = btn.closest(".alert-card");
+                if (!alertId || !cardEl) return;
+
+                if (btn.classList.contains("btn-view-related")) {
+                    openRelatedModal(alertId);
+                } else if (btn.classList.contains("btn-quick-investigate")) {
+                    const notes = cardEl.querySelector('[data-role="notes-input"]').value;
+                    submitInvestigation(alertId, "Under Investigation", notes, cardEl);
+                } else if (btn.classList.contains("btn-quick-resolve")) {
+                    const notes = cardEl.querySelector('[data-role="notes-input"]').value;
+                    submitInvestigation(alertId, "Resolved", notes, cardEl);
+                } else if (btn.classList.contains("btn-save-investigation")) {
+                    const statusVal = cardEl.querySelector('[data-role="status-select"]').value;
+                    const notes = cardEl.querySelector('[data-role="notes-input"]').value;
+                    submitInvestigation(alertId, statusVal, notes, cardEl);
+                }
+            });
+
+            document.getElementById("btn-refresh-intel").addEventListener("click", loadIntelligence);
+            document.getElementById("btn-close-modal").addEventListener("click", function () {
+                document.getElementById("related-modal").classList.remove("open");
+            });
+            document.getElementById("related-modal").addEventListener("click", function (ev) {
+                if (ev.target === this) this.classList.remove("open");
+            });
+
+            document.getElementById("btn-officer-logout").addEventListener("click", async function () {
+                await fetch("/api/logout", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ role: "Officer" })
+                });
+                sessionStorage.removeItem("sanket_officer_user");
+                localStorage.removeItem("sanket_officer_user");
+                window.location.href = "/";
+            });
+
+            loadOfficerDashboard();
+        })();
+    </script>
+</body>
+</html>

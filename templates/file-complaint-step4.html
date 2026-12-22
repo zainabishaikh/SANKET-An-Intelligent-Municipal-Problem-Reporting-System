@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#16A34A">
+    <title>SANKET – Review &amp; Submit Complaint (Step 4 of 4)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #16A34A;
+            --green-hover: #15803D;
+            --green-dark: #14532D;
+            --green-light: #DCFCE7;
+            --green-tint: #F0FDF4;
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-subtle: #64748B;
+            --border-soft: #E2E8F0;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --danger-border: #FECACA;
+            --shadow-sm: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+            --shadow-card: 0 18px 40px -14px rgba(20, 83, 45, 0.12), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 10% 8%, rgba(220, 252, 231, 0.78) 0%, transparent 40%),
+                radial-gradient(circle at 90% 92%, rgba(22, 163, 74, 0.08) 0%, transparent 38%);
+        }
+
+        .page-wrap {
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 20px 16px 48px;
+        }
+
+        /* Top Bar */
+        .top-nav {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .logo-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--green-light);
+            border: 1px solid #BBF7D0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--green-dark);
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--green-primary);
+            margin-top: 2px;
+        }
+
+        .home-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--border-soft);
+            background: #F8FAFC;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .home-link-btn:hover {
+            background: var(--green-tint);
+            border-color: #86EFAC;
+            color: var(--green-dark);
+        }
+
+        /* Header Card */
+        .header-card {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-primary) 100%);
+            border-radius: 24px;
+            padding: 24px;
+            color: #FFFFFF;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 20px;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 0.76rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .progress-track {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .progress-segment {
+            height: 6px;
+            border-radius: 999px;
+            background: #86EFAC;
+        }
+
+        .header-card h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .header-card p {
+            margin-top: 6px;
+            font-size: 0.92rem;
+            color: var(--green-light);
+            font-weight: 500;
+            line-height: 1.45;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 16px;
+        }
+
+        .section-card.highlight-green {
+            border-color: #86EFAC;
+            background: var(--green-tint);
+        }
+
+        .section-card.warning-amber {
+            border-color: #FCD34D;
+            background: #FFFBEB;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-num-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-size: 0.76rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .quote-box {
+            background: #F8FAFC;
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 0.92rem;
+            color: var(--text-main);
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        /* Review 2-column summary grid (Photo + Location) */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .two-col-grid .section-card {
+            margin-bottom: 0;
+        }
+
+        .photo-preview-frame {
+            background: #F8FAFC;
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .photo-preview-frame img {
+            max-width: 100%;
+            max-height: 210px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .photo-caption {
+            margin-top: 8px;
+            font-size: 0.77rem;
+            font-weight: 600;
+            color: var(--text-subtle);
+            word-break: break-all;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .meta-tile {
+            background: #F8FAFC;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .meta-tile.full {
+            grid-column: 1 / -1;
+        }
+
+        .meta-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-subtle);
+        }
+
+        .meta-val {
+            margin-top: 3px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        /* Status & Loading Banners */
+        .status-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 13px 15px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .status-banner.visible { display: flex; }
+        .status-banner.error { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); }
+        .status-banner.loading { background: var(--green-tint); border: 1px solid #BBF7D0; color: var(--green-dark); }
+        .status-banner.success { background: var(--green-tint); border: 1px solid #86EFAC; color: var(--green-dark); }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(22, 163, 74, 0.25);
+            border-top-color: var(--green-primary);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            flex-shrink: 0;
+        }
+
+        .spinner.white {
+            border-color: rgba(255, 255, 255, 0.35);
+            border-top-color: #FFFFFF;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .small-action-btn {
+            padding: 7px 13px;
+            border-radius: 10px;
+            border: 1px solid var(--border-soft);
+            background: #FFFFFF;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .small-action-btn:hover {
+            background: var(--green-light);
+            border-color: #86EFAC;
+            color: var(--green-dark);
+        }
+
+        .small-action-btn.danger {
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        /* Keywords Badges */
+        .kw-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .kw-chip {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        .analysis-note {
+            margin-top: 10px;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Severity Badge Colors (Low Green, Medium Yellow, High Orange, Critical Red) */
+        .severity-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .severity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .severity-Low { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+        .severity-Medium { background: #FEF9C3; color: #854D0E; border: 1px solid #FDE047; }
+        .severity-High { background: #FFEDD5; color: #C2410C; border: 1px solid #FDBA74; }
+        .severity-Critical { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
+
+        /* Missing Info Input */
+        .missing-list {
+            margin: 8px 0 12px 18px;
+            font-size: 0.85rem;
+            color: #92400E;
+            line-height: 1.5;
+        }
+
+        .extra-textarea {
+            width: 100%;
+            min-height: 92px;
+            padding: 12px 14px;
+            border-radius: 13px;
+            border: 1.5px solid #F59E0B;
+            background: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            outline: none;
+            resize: vertical;
+        }
+
+        .extra-textarea:focus {
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+
+        .reanalyze-btn {
+            margin-top: 10px;
+            height: 42px;
+            padding: 0 18px;
+            border: none;
+            border-radius: 12px;
+            background: #D97706;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .reanalyze-btn:hover {
+            background: #B45309;
+        }
+
+        /* Petition Card */
+        .petition-preview-pre {
+            background: #F8FAFC;
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 16px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            color: var(--text-main);
+            line-height: 1.65;
+            white-space: pre-wrap;
+        }
+
+        .petition-editor {
+            display: none;
+            width: 100%;
+            min-height: 240px;
+            padding: 15px;
+            border-radius: 14px;
+            border: 1.8px solid var(--green-primary);
+            background: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.86rem;
+            line-height: 1.65;
+            color: var(--text-main);
+            outline: none;
+            resize: vertical;
+        }
+
+        /* Final Submission Footer */
+        .confirm-copy {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+
+        .actions-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .btn-back {
+            height: 52px;
+            padding: 0 22px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-soft);
+            background: #FFFFFF;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            background: #F1F5F9;
+            color: var(--text-main);
+        }
+
+        .btn-submit {
+            flex: 1;
+            max-width: 280px;
+            height: 52px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-hover) 100%);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 10px 22px -6px rgba(22, 163, 74, 0.40);
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--green-hover) 0%, var(--green-dark) 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:disabled {
+            background: #CBD5E1;
+            color: #64748B;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Success View */
+        .success-screen {
+            display: none;
+            background: var(--bg-card);
+            border: 1.5px solid #86EFAC;
+            border-radius: 24px;
+            padding: 36px 26px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+        }
+
+        .success-screen.visible {
+            display: block;
+        }
+
+        .success-circle {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: var(--green-light);
+            color: var(--green-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-screen h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-bottom: 8px;
+        }
+
+        .success-screen .sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .receipt-box {
+            background: var(--green-tint);
+            border: 1px solid #BBF7D0;
+            border-radius: 16px;
+            padding: 16px;
+            max-width: 460px;
+            margin: 0 auto 24px;
+            text-align: left;
+            display: grid;
+            gap: 10px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.86rem;
+        }
+
+        .receipt-row span:first-child {
+            color: var(--text-subtle);
+            font-weight: 600;
+        }
+
+        .receipt-row span:last-child {
+            color: var(--text-main);
+            font-weight: 800;
+            text-align: right;
+        }
+
+        .similar-area-card {
+            background: #F0FDF4;
+            border: 1.5px solid #BBF7D0;
+            border-radius: 16px;
+            padding: 16px 18px;
+            text-align: left;
+            margin-bottom: 18px;
+            display: none;
+        }
+
+        .similar-area-card.visible {
+            display: block;
+        }
+
+        .similar-area-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .similar-area-title {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: var(--green-dark);
+        }
+
+        .similar-count-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--green-primary);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .similar-area-msg {
+            font-size: 0.84rem;
+            color: #1E293B;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .similar-meta-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .similar-meta-chip {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #14532D;
+            background: #FFFFFF;
+            border: 1px solid #BBF7D0;
+            border-radius: 999px;
+            padding: 4px 10px;
+        }
+
+        .success-similar-wrap {
+            max-width: 460px;
+            margin: 0 auto 22px;
+        }
+
+        .success-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-track, .btn-home {
+            height: 48px;
+            padding: 0 22px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-track {
+            background: var(--green-primary);
+            color: #FFFFFF;
+        }
+
+        .btn-home {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-soft);
+            color: var(--text-main);
+        }
+
+        @media (max-width: 720px) {
+            .two-col-grid { grid-template-columns: 1fr; }
+            .meta-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 560px) {
+            .page-wrap { padding: 14px 12px 32px; }
+            .header-card { padding: 20px 18px; }
+            .section-card { padding: 16px; }
+            .actions-footer { flex-direction: column-reverse; }
+            .btn-back, .btn-submit { width: 100%; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <header class="top-nav">
+            <div class="brand-cluster">
+                <div class="logo-badge" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 3C11.925 3 7 7.82 7 13.765C7 21.15 16.58 31.42 17.34 32.22C17.7 32.6 18.3 32.6 18.66 32.22C19.42 31.42 29 21.15 29 13.765C29 7.82 24.075 3 18 3Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+                        <path d="M12.5 21V13.5L16.2 11.2V21H12.5Z" fill="#14532D"/>
+                        <path d="M16.2 21V9.5L20 11.5V21H16.2Z" fill="#16A34A"/>
+                        <path d="M20 21V14.2L23.5 14.2V21H20Z" fill="#14532D"/>
+                        <rect x="11" y="20.6" width="14" height="1.8" rx="0.9" fill="#14532D"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">SANKET</div>
+                    <div class="brand-sub">Your City, Your Voice.</div>
+                </div>
+            </div>
+
+            <a href="index.html" class="home-link-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Citizen Home</span>
+            </a>
+        </header>
+
+        <!-- Review & Submission Flow -->
+        <div id="review-flow-container">
+            <section class="header-card">
+                <div class="step-badge">Step 4 of 4 &ndash; Analysis &amp; Submission</div>
+                <div class="progress-track" aria-hidden="true">
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                </div>
+                <h1>Review &amp; Submit Your Complaint</h1>
+                <p>Review the complaint details, check the detected category, and submit your complaint.</p>
+            </section>
+
+            <!-- Analysis / Submission Status Banner -->
+            <div id="global-status-banner" class="status-banner loading visible" role="status" aria-live="polite">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span id="global-spinner" class="spinner" aria-hidden="true"></span>
+                    <span id="global-status-text">Running SANKET rule-based NLP analysis on your complaint...</span>
+                </div>
+                <button type="button" id="btn-retry-analyze" class="small-action-btn danger" style="display:none;">Retry Analysis</button>
+            </div>
+
+            <!-- 1. Complaint Summary -->
+            <section class="section-card" aria-label="Complaint Summary">
+                <div class="section-head">
+                    <h2 class="section-title"><span class="step-num-pill">1</span> Complaint Summary</h2>
+                </div>
+                <div id="rev-raw-text" class="quote-box">Loading your description...</div>
+            </section>
+
+            <!-- 2. Uploaded Photo & 3. Location Details -->
+            <div class="two-col-grid">
+                <section class="section-card" aria-label="Uploaded Photo">
+                    <div class="section-head">
+                        <h2 class="section-title"><span class="step-num-pill">2</span> Uploaded Photo</h2>
+                    </div>
+                    <div class="photo-preview-frame">
+                        <img id="rev-photo-img" src="" alt="Uploaded municipal problem photograph">
+                        <div id="rev-photo-meta" class="photo-caption">-</div>
+                    </div>
+                </section>
+
+                <section class="section-card" aria-label="Location Details">
+                    <div class="section-head">
+                        <h2 class="section-title"><span class="step-num-pill">3</span> Location Details</h2>
+                    </div>
+                    <div class="meta-grid">
+                        <div class="meta-tile">
+                            <div class="meta-label">Ward</div>
+                            <div id="rev-ward" class="meta-val">-</div>
+                        </div>
+                        <div class="meta-tile">
+                            <div class="meta-label">Status</div>
+                            <div class="meta-val" style="color:#16A34A;">Confirmed</div>
+                        </div>
+                        <div class="meta-tile full">
+                            <div class="meta-label">Landmark / Address</div>
+                            <div id="rev-landmark" class="meta-val">-</div>
+                        </div>
+                        <div class="meta-tile">
+                            <div class="meta-label">Latitude</div>
+                            <div id="rev-lat" class="meta-val">-</div>
+                        </div>
+                        <div class="meta-tile">
+                            <div class="meta-label">Longitude</div>
+                            <div id="rev-lng" class="meta-val">-</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 4. NLP Classification Results -->
+            <section class="section-card" aria-label="NLP Classification Results">
+                <div class="section-head">
+                    <h2 class="section-title"><span class="step-num-pill">4</span> NLP Classification Results</h2>
+                    <span id="nlp-confidence-pill" class="kw-chip" style="display:none;"></span>
+                </div>
+                <div class="meta-grid">
+                    <div class="meta-tile">
+                        <div class="meta-label">Detected Category</div>
+                        <div id="nlp-category" class="meta-val">Analyzing...</div>
+                    </div>
+                    <div class="meta-tile">
+                        <div class="meta-label">Assigned Municipal Department</div>
+                        <div id="nlp-department" class="meta-val">Analyzing...</div>
+                    </div>
+                </div>
+                <div id="nlp-keywords" class="kw-list"></div>
+                <p id="nlp-explanation" class="analysis-note"></p>
+            </section>
+
+            <!-- 5. Severity Assessment -->
+            <section class="section-card" aria-label="Severity Assessment">
+                <div class="section-head">
+                    <h2 class="section-title"><span class="step-num-pill">5</span> Severity Assessment</h2>
+                </div>
+                <div class="severity-row">
+                    <span id="severity-badge" class="severity-badge severity-Medium">Analyzing...</span>
+                </div>
+                <p id="severity-explanation" class="analysis-note"></p>
+            </section>
+
+            <!-- 6. Missing Information (Dynamic) -->
+            <section id="missing-info-card" class="section-card warning-amber" aria-label="Missing Information">
+                <div class="section-head">
+                    <h2 id="missing-info-heading" class="section-title"><span class="step-num-pill">6</span> Additional Information Required</h2>
+                </div>
+                <div id="missing-ready-msg" style="display:none; font-size:0.88rem; font-weight:700; color:#14532D;">
+                    Your complaint contains the required information and is ready for review.
+                </div>
+                <div id="missing-prompt-block" style="display:none;">
+                    <p id="missing-prompt-text" style="font-size:0.86rem; font-weight:600; color:#92400E; line-height:1.5;"></p>
+                    <ul id="missing-items-list" class="missing-list"></ul>
+                    <textarea
+                        id="additional-details-input"
+                        class="extra-textarea"
+                        placeholder="Add the missing details here (e.g., It has been leaking for 5 days and affecting nearby homes)..."
+                    ></textarea>
+                    <p id="err-missing-info" style="display:none; margin-top:6px; font-size:0.8rem; font-weight:700; color:#DC2626;"></p>
+                    <button type="button" id="btn-reanalyze" class="reanalyze-btn">Save &amp; Re-Analyze</button>
+                </div>
+            </section>
+
+            <!-- 7. Formal Petition Preview -->
+            <section class="section-card" aria-label="Formal Petition Preview">
+                <div class="section-head">
+                    <h2 class="section-title"><span class="step-num-pill">7</span> Formal Petition Preview</h2>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" id="btn-edit-petition" class="small-action-btn">Edit Petition</button>
+                        <button type="button" id="btn-restore-petition" class="small-action-btn" style="display:none;">Restore Original Draft</button>
+                    </div>
+                </div>
+                <pre id="petition-preview" class="petition-preview-pre">Generating formal petition...</pre>
+                <textarea id="petition-editor" class="petition-editor" aria-label="Edit formal petition"></textarea>
+            </section>
+
+            <!-- 8. Department Routing -->
+            <section class="section-card highlight-green" aria-label="Department Routing">
+                <div class="section-head">
+                    <h2 class="section-title"><span class="step-num-pill">8</span> Department Routing</h2>
+                </div>
+                <p style="font-size:0.84rem; font-weight:700; color:#14532D; margin-bottom:10px;">Your complaint will be routed to:</p>
+                <div class="meta-grid">
+                    <div class="meta-tile">
+                        <div class="meta-label">Responsible Department</div>
+                        <div id="route-dept" class="meta-val">-</div>
+                    </div>
+                    <div class="meta-tile">
+                        <div class="meta-label">Maintenance Division</div>
+                        <div id="route-division" class="meta-val">-</div>
+                    </div>
+                    <div class="meta-tile">
+                        <div class="meta-label">Assigned Ward</div>
+                        <div id="route-ward" class="meta-val">-</div>
+                    </div>
+                    <div class="meta-tile">
+                        <div class="meta-label">Routing Code &amp; SLA</div>
+                        <div id="route-code-sla" class="meta-val">-</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Similar Issues in Your Area (Privacy-Safe Community Context) -->
+            <section id="nearby-similar-card" class="section-card similar-area-card" aria-label="Similar Issues in Your Area">
+                <div class="similar-area-head">
+                    <div class="similar-area-title">Similar Issues in Your Area</div>
+                    <span id="nearby-similar-count" class="similar-count-pill">Checking area reports...</span>
+                </div>
+                <p id="nearby-similar-msg" class="similar-area-msg">Checking whether nearby citizens have reported a similar issue...</p>
+                <div class="similar-meta-chips">
+                    <span id="nearby-similar-category" class="similar-meta-chip">Category: -</span>
+                    <span id="nearby-similar-ward" class="similar-meta-chip">Area: -</span>
+                    <span id="nearby-similar-status" class="similar-meta-chip">Status: Checking...</span>
+                </div>
+            </section>
+
+            <!-- 9. Final Submission -->
+            <section class="section-card" aria-label="Final Submission">
+                <div class="section-head">
+                    <h2 class="section-title"><span class="step-num-pill">9</span> Final Submission</h2>
+                </div>
+                <p class="confirm-copy">
+                    Please review your complaint details carefully. Once submitted, your complaint will be registered and routed to the appropriate municipal department.
+                </p>
+
+                <div class="actions-footer">
+                    <a href="file-complaint-step3.html" class="btn-back">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>Back</span>
+                    </a>
+
+                    <button type="button" id="btn-submit-complaint" class="btn-submit" disabled>
+                        <span id="submit-spinner" class="spinner white" style="display:none;" aria-hidden="true"></span>
+                        <span id="submit-btn-text">Submit Complaint</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Success Confirmation Screen (Shown strictly after backend 200 OK) -->
+        <section id="success-screen" class="success-screen" aria-live="polite">
+            <div class="success-circle" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2>Your complaint has been successfully registered!</h2>
+            <p class="sub">Your grievance is now in the municipal queue and has been dispatched to the assigned department.</p>
+
+            <div class="receipt-box">
+                <div class="receipt-row">
+                    <span>Complaint Reference ID</span>
+                    <span id="res-ticket-no">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Assigned Department</span>
+                    <span id="res-department">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Current Status</span>
+                    <span id="res-status" style="color:#16A34A;">Submitted</span>
+                </div>
+            </div>
+
+            <div class="success-similar-wrap">
+                <div id="success-similar-card" class="similar-area-card" style="margin-bottom:0;">
+                    <div class="similar-area-head">
+                        <div class="similar-area-title">Similar Issues in Your Area</div>
+                        <span id="success-similar-count" class="similar-count-pill">0 Nearby</span>
+                    </div>
+                    <p id="success-similar-msg" class="similar-area-msg"></p>
+                    <div class="similar-meta-chips">
+                        <span id="success-similar-category" class="similar-meta-chip"></span>
+                        <span id="success-similar-ward" class="similar-meta-chip"></span>
+                        <span id="success-similar-status" class="similar-meta-chip"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-btns">
+                <a href="track_progress.html" class="btn-track">Track Progress</a>
+                <a href="index.html" class="btn-home">Return to Citizen Home</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const DRAFT_KEY = "sanket_complaint_draft";
+
+            const reviewContainer = document.getElementById("review-flow-container");
+            const successScreen = document.getElementById("success-screen");
+            const globalBanner = document.getElementById("global-status-banner");
+            const globalSpinner = document.getElementById("global-spinner");
+            const globalStatusText = document.getElementById("global-status-text");
+            const retryAnalyzeBtn = document.getElementById("btn-retry-analyze");
+
+            const revRawText = document.getElementById("rev-raw-text");
+            const revPhotoImg = document.getElementById("rev-photo-img");
+            const revPhotoMeta = document.getElementById("rev-photo-meta");
+            const revWard = document.getElementById("rev-ward");
+            const revLandmark = document.getElementById("rev-landmark");
+            const revLat = document.getElementById("rev-lat");
+            const revLng = document.getElementById("rev-lng");
+
+            const nlpCategory = document.getElementById("nlp-category");
+            const nlpDepartment = document.getElementById("nlp-department");
+            const nlpConfidencePill = document.getElementById("nlp-confidence-pill");
+            const nlpKeywords = document.getElementById("nlp-keywords");
+            const nlpExplanation = document.getElementById("nlp-explanation");
+
+            const severityBadge = document.getElementById("severity-badge");
+            const severityExplanation = document.getElementById("severity-explanation");
+
+            const missingInfoCard = document.getElementById("missing-info-card");
+            const missingInfoHeading = document.getElementById("missing-info-heading");
+            const missingReadyMsg = document.getElementById("missing-ready-msg");
+            const missingPromptBlock = document.getElementById("missing-prompt-block");
+            const missingPromptText = document.getElementById("missing-prompt-text");
+            const missingItemsList = document.getElementById("missing-items-list");
+            const additionalInput = document.getElementById("additional-details-input");
+            const errMissingInfo = document.getElementById("err-missing-info");
+            const reanalyzeBtn = document.getElementById("btn-reanalyze");
+
+            const petitionPreview = document.getElementById("petition-preview");
+            const petitionEditor = document.getElementById("petition-editor");
+            const editPetitionBtn = document.getElementById("btn-edit-petition");
+            const restorePetitionBtn = document.getElementById("btn-restore-petition");
+
+            const routeDept = document.getElementById("route-dept");
+            const routeDivision = document.getElementById("route-division");
+            const routeWard = document.getElementById("route-ward");
+            const routeCodeSla = document.getElementById("route-code-sla");
+
+            const nearbySimilarCard = document.getElementById("nearby-similar-card");
+            const successSimilarCard = document.getElementById("success-similar-card");
+
+            const submitBtn = document.getElementById("btn-submit-complaint");
+            const submitSpinner = document.getElementById("submit-spinner");
+            const submitBtnText = document.getElementById("submit-btn-text");
+
+            let draftState = null;
+            let analysisResult = null;
+            let originalPetitionDraft = "";
+            let isEditingPetition = false;
+            let isAnalyzing = false;
+            let isSubmitting = false;
+
+            function readDraft() {
+                try {
+                    const raw = sessionStorage.getItem(DRAFT_KEY);
+                    return raw ? JSON.parse(raw) : {};
+                } catch (_) {
+                    return {};
+                }
+            }
+
+            function saveDraft(updates) {
+                const merged = Object.assign({}, readDraft(), updates);
+                sessionStorage.setItem(DRAFT_KEY, JSON.stringify(merged));
+                draftState = merged;
+                return merged;
+            }
+
+            function showGlobalStatus(type, msg, showRetry) {
+                globalBanner.className = `status-banner visible ${type}`;
+                globalSpinner.style.display = type === "loading" ? "inline-block" : "none";
+                globalStatusText.textContent = msg;
+                retryAnalyzeBtn.style.display = showRetry ? "inline-flex" : "none";
+            }
+
+            function formatBytes(bytes) {
+                if (!bytes || bytes <= 0) return "";
+                if (bytes < 1024) return ` (${bytes} B)`;
+                if (bytes < 1024 * 1024) return ` (${(bytes / 1024).toFixed(1)} KB)`;
+                return ` (${(bytes / (1024 * 1024)).toFixed(2)} MB)`;
+            }
+
+            function updateSubmitButtonState() {
+                const ready = Boolean(
+                    draftState &&
+                    draftState.raw_text &&
+                    draftState.photo_url &&
+                    draftState.location_confirmed &&
+                    analysisResult &&
+                    !analysisResult.missing_info_required &&
+                    !isAnalyzing &&
+                    !isSubmitting
+                );
+                submitBtn.disabled = !ready;
+            }
+
+            function renderAnalysis(data) {
+                analysisResult = data;
+
+                // 4. NLP Classification Results
+                nlpCategory.textContent = data.category;
+                nlpDepartment.textContent = data.department;
+                nlpConfidencePill.textContent = `Confidence: ${data.confidence}%`;
+                nlpConfidencePill.style.display = "inline-block";
+                nlpExplanation.textContent = data.classification_explanation || "";
+
+                nlpKeywords.innerHTML = "";
+                if (Array.isArray(data.matched_keywords) && data.matched_keywords.length > 0) {
+                    data.matched_keywords.forEach(function (kw) {
+                        const chip = document.createElement("span");
+                        chip.className = "kw-chip";
+                        chip.textContent = kw;
+                        nlpKeywords.appendChild(chip);
+                    });
+                }
+
+                // 5. Severity Assessment
+                const sev = data.severity || "Medium";
+                severityBadge.className = `severity-badge severity-${sev}`;
+                severityBadge.textContent = `${sev} Severity`;
+                severityExplanation.textContent = data.severity_explanation || "";
+
+                // 6. Missing Information Section
+                if (data.missing_info_required) {
+                    missingInfoCard.className = "section-card warning-amber";
+                    missingInfoHeading.innerHTML = `<span class="step-num-pill">6</span> Additional Information Required`;
+                    missingReadyMsg.style.display = "none";
+                    missingPromptBlock.style.display = "block";
+                    missingPromptText.textContent = data.missing_prompt;
+
+                    missingItemsList.innerHTML = "";
+                    (data.missing_items || []).forEach(function (item) {
+                        const li = document.createElement("li");
+                        li.textContent = item;
+                        missingItemsList.appendChild(li);
+                    });
+                } else {
+                    missingInfoCard.className = "section-card highlight-green";
+                    missingInfoHeading.innerHTML = `<span class="step-num-pill">6</span> Completeness Check`;
+                    missingPromptBlock.style.display = "none";
+                    missingReadyMsg.style.display = "block";
+                    missingReadyMsg.textContent = data.missing_status_message || "Your complaint contains the required information and is ready for review.";
+                }
+
+                // 7. Formal Petition Preview
+                originalPetitionDraft = data.formal_draft || "";
+                const customEdited = draftState && draftState.edited_petition && draftState.edited_petition.trim();
+                const displayDraft = customEdited ? draftState.edited_petition : originalPetitionDraft;
+
+                petitionPreview.textContent = displayDraft;
+                petitionEditor.value = displayDraft;
+                restorePetitionBtn.style.display = (customEdited && customEdited !== originalPetitionDraft) ? "inline-flex" : "none";
+
+                // 8. Department Routing
+                routeDept.textContent = data.department;
+                routeDivision.textContent = data.division || "-";
+                routeWard.textContent = draftState.ward || "-";
+                routeCodeSla.textContent = `${data.jurisdiction_code || "-"} • Target ${data.sla_hours || 48}h SLA`;
+
+                updateSubmitButtonState();
+            }
+
+            function renderSimilarSummaryCard(prefix, summary) {
+                const card = document.getElementById(prefix + "-similar-card");
+                if (!card || !summary) return;
+                const count = Number(summary.count || 0);
+                document.getElementById(prefix + "-similar-count").textContent =
+                    count === 1 ? "1 Similar Report Nearby" : `${count} Similar Reports Nearby`;
+                document.getElementById(prefix + "-similar-msg").textContent = summary.message || "";
+                document.getElementById(prefix + "-similar-category").textContent = `Category: ${summary.category || "-"}`;
+                document.getElementById(prefix + "-similar-ward").textContent = `Area: ${summary.ward || "-"}`;
+                document.getElementById(prefix + "-similar-status").textContent =
+                    summary.being_addressed ? "Status: Already Being Addressed" : "Status: Logged for Municipal Review";
+                card.classList.add("visible");
+            }
+
+            async function fetchNearbySimilarPreview() {
+                if (!draftState) return;
+                try {
+                    const res = await fetch("/api/citizen/nearby-similar", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "same-origin",
+                        body: JSON.stringify({
+                            raw_text: draftState.raw_text,
+                            ward: draftState.ward,
+                            landmark: draftState.landmark,
+                            gps_lat: draftState.gps_lat,
+                            gps_lng: draftState.gps_lng,
+                            additional_details: draftState.additional_details || ""
+                        })
+                    });
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    if (data && data.summary) {
+                        renderSimilarSummaryCard("nearby", data.summary);
+                    }
+                } catch (_) {
+                    // Non-blocking community context check
+                }
+            }
+
+            async function runSmartAnalysis() {
+                if (isAnalyzing || !draftState) return;
+                isAnalyzing = true;
+                analysisResult = null;
+                updateSubmitButtonState();
+                showGlobalStatus("loading", "Running SANKET rule-based NLP analysis on your complaint...", false);
+
+                try {
+                    const res = await fetch("/api/smart-analyze", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "same-origin",
+                        body: JSON.stringify({
+                            raw_text: draftState.raw_text,
+                            ward: draftState.ward,
+                            landmark: draftState.landmark,
+                            gps_lat: draftState.gps_lat,
+                            gps_lng: draftState.gps_lng,
+                            additional_details: draftState.additional_details || ""
+                        })
+                    });
+
+                    if (res.status === 401 || res.status === 403) {
+                        window.location.href = "/login";
+                        return;
+                    }
+
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.detail || "NLP analysis failed. Please retry.");
+                    }
+
+                    renderAnalysis(data);
+                    fetchNearbySimilarPreview();
+
+                    if (data.missing_info_required) {
+                        showGlobalStatus("loading", "Analysis complete. Please provide the missing details in Section 6 before submitting.", false);
+                        globalSpinner.style.display = "none";
+                    } else {
+                        showGlobalStatus("success", "Analysis complete! Review your petition and click Submit Complaint below.", false);
+                    }
+                } catch (err) {
+                    analysisResult = null;
+                    showGlobalStatus("error", err.message || "Could not reach NLP analyzer.", true);
+                } finally {
+                    isAnalyzing = false;
+                    updateSubmitButtonState();
+                }
+            }
+
+            retryAnalyzeBtn.addEventListener("click", runSmartAnalysis);
+
+            reanalyzeBtn.addEventListener("click", function () {
+                const extra = additionalInput.value.trim();
+                if (extra.length < 5) {
+                    errMissingInfo.textContent = "Please provide at least a short phrase explaining the duration or impact.";
+                    errMissingInfo.style.display = "block";
+                    additionalInput.focus();
+                    return;
+                }
+                errMissingInfo.style.display = "none";
+                saveDraft({ additional_details: extra, edited_petition: "" });
+                runSmartAnalysis();
+            });
+
+            // Edit / Restore Petition (Original raw_text stays untouched)
+            editPetitionBtn.addEventListener("click", function () {
+                if (!isEditingPetition) {
+                    isEditingPetition = true;
+                    petitionEditor.value = petitionPreview.textContent;
+                    petitionPreview.style.display = "none";
+                    petitionEditor.style.display = "block";
+                    editPetitionBtn.textContent = "Done Editing";
+                    petitionEditor.focus();
+                } else {
+                    isEditingPetition = false;
+                    const updatedText = petitionEditor.value.trim() || originalPetitionDraft;
+                    petitionPreview.textContent = updatedText;
+                    petitionEditor.style.display = "none";
+                    petitionPreview.style.display = "block";
+                    editPetitionBtn.textContent = "Edit Petition";
+                    saveDraft({ edited_petition: updatedText });
+                    restorePetitionBtn.style.display = (updatedText !== originalPetitionDraft) ? "inline-flex" : "none";
+                }
+            });
+
+            restorePetitionBtn.addEventListener("click", function () {
+                petitionPreview.textContent = originalPetitionDraft;
+                petitionEditor.value = originalPetitionDraft;
+                petitionEditor.style.display = "none";
+                petitionPreview.style.display = "block";
+                isEditingPetition = false;
+                editPetitionBtn.textContent = "Edit Petition";
+                restorePetitionBtn.style.display = "none";
+                saveDraft({ edited_petition: "" });
+            });
+
+            // Final Submit Complaint
+            submitBtn.addEventListener("click", async function () {
+                if (isSubmitting || submitBtn.disabled || !analysisResult || analysisResult.missing_info_required) {
+                    return;
+                }
+
+                const finalPetition = isEditingPetition
+                    ? (petitionEditor.value.trim() || originalPetitionDraft)
+                    : (petitionPreview.textContent.trim() || originalPetitionDraft);
+
+                isSubmitting = true;
+                submitBtn.disabled = true;
+                submitSpinner.style.display = "inline-block";
+                submitBtnText.textContent = "Submitting Complaint...";
+                showGlobalStatus("loading", "Registering your complaint and routing to the municipal department...", false);
+
+                try {
+                    const res = await fetch("/api/submit-complaint", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "same-origin",
+                        body: JSON.stringify({
+                            raw_text: draftState.raw_text,
+                            formal_draft: finalPetition,
+                            ward: draftState.ward,
+                            landmark: draftState.landmark,
+                            gps_lat: draftState.gps_lat,
+                            gps_lng: draftState.gps_lng,
+                            photo_url: draftState.photo_url,
+                            additional_details: draftState.additional_details || "",
+                            category: analysisResult.category,
+                            severity: analysisResult.severity,
+                            department: analysisResult.department
+                        })
+                    });
+
+                    if (res.status === 401 || res.status === 403) {
+                        window.location.href = "/login";
+                        return;
+                    }
+
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.detail || "Unable to register your complaint.");
+                    }
+
+                    // Show real backend confirmation & clear completed draft
+                    sessionStorage.removeItem(DRAFT_KEY);
+                    document.getElementById("res-ticket-no").textContent = data.ticket_number || "-";
+                    document.getElementById("res-department").textContent = data.department || "-";
+                    document.getElementById("res-status").textContent = data.complaint_status || "Submitted";
+                    if (data.similar_issues_summary) {
+                        renderSimilarSummaryCard("success", data.similar_issues_summary);
+                    } else if (successSimilarCard) {
+                        successSimilarCard.classList.remove("visible");
+                    }
+
+                    reviewContainer.style.display = "none";
+                    successScreen.classList.add("visible");
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } catch (err) {
+                    showGlobalStatus("error", err.message || "Failed to submit complaint. Please try again.", false);
+                } finally {
+                    isSubmitting = false;
+                    submitSpinner.style.display = "none";
+                    submitBtnText.textContent = "Submit Complaint";
+                    updateSubmitButtonState();
+                }
+            });
+
+            // Initialize Step 4: Verify Citizen session + Steps 1, 2, 3 prerequisites
+            async function initStep4() {
+                const draft = readDraft();
+                if (!draft || typeof draft.raw_text !== "string" || draft.raw_text.trim().length < 20) {
+                    window.location.href = "file-complaint.html";
+                    return;
+                }
+
+                try {
+                    const meRes = await fetch("/api/citizen/me", { credentials: "same-origin" });
+                    if (!meRes.ok) {
+                        window.location.href = "/login";
+                        return;
+                    }
+                    const meData = await meRes.json();
+                    if (!meData.user || meData.user.role !== "Citizen") {
+                        window.location.href = "/login";
+                        return;
+                    }
+
+                    const [photoRes, locRes] = await Promise.all([
+                        fetch("/api/citizen/photo-status", { credentials: "same-origin" }),
+                        fetch("/api/citizen/location-draft", { credentials: "same-origin" })
+                    ]);
+
+                    const photoData = photoRes.ok ? await photoRes.json() : { has_photo: false };
+                    if (!photoData.has_photo || !photoData.photo_url) {
+                        window.location.href = "file-complaint-step2.html";
+                        return;
+                    }
+
+                    const locData = locRes.ok ? await locRes.json() : { has_location: false };
+                    if (!locData.has_location || !locData.location) {
+                        window.location.href = "file-complaint-step3.html";
+                        return;
+                    }
+
+                    draftState = saveDraft({
+                        photo_url: photoData.photo_url,
+                        ward: locData.location.ward,
+                        landmark: locData.location.landmark,
+                        gps_lat: locData.location.gps_lat,
+                        gps_lng: locData.location.gps_lng,
+                        location_confirmed: true
+                    });
+
+                    // Populate Sections 1, 2, 3
+                    revRawText.textContent = draftState.raw_text;
+                    revPhotoImg.src = draftState.photo_url;
+                    revPhotoMeta.textContent = `${draftState.photo_filename || "evidence_photo"}${formatBytes(draftState.photo_size_bytes)}`;
+                    revWard.textContent = draftState.ward || "Municipal Area";
+                    revLandmark.textContent = draftState.landmark;
+                    revLat.textContent = Number(draftState.gps_lat).toFixed(6);
+                    revLng.textContent = Number(draftState.gps_lng).toFixed(6);
+                    if (draftState.additional_details) {
+                        additionalInput.value = draftState.additional_details;
+                    }
+
+                    await runSmartAnalysis();
+                } catch (_) {
+                    showGlobalStatus("error", "Session or server error while loading Step 4.", true);
+                }
+            }
+
+            initStep4();
+        })();
+    </script>
+</body>
+</html>

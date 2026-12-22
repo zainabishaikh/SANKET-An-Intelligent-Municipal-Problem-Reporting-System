@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#16A34A">
+    <title>SANKET – Upload Photo Evidence (Step 2 of 4)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #16A34A;
+            --green-hover: #15803D;
+            --green-dark: #14532D;
+            --green-light: #DCFCE7;
+            --green-tint: #F0FDF4;
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-subtle: #64748B;
+            --border-soft: #E2E8F0;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --danger-border: #FECACA;
+            --amber-bg: #FFFBEB;
+            --amber-border: #FDE68A;
+            --amber-text: #92400E;
+            --shadow-sm: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+            --shadow-card: 0 18px 40px -14px rgba(20, 83, 45, 0.12), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 10% 8%, rgba(220, 252, 231, 0.78) 0%, transparent 40%),
+                radial-gradient(circle at 90% 92%, rgba(22, 163, 74, 0.08) 0%, transparent 38%);
+        }
+
+        .page-wrap {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        /* Top Bar */
+        .top-nav {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .logo-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--green-light);
+            border: 1px solid #BBF7D0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--green-dark);
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--green-primary);
+            margin-top: 2px;
+        }
+
+        .home-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--border-soft);
+            background: #F8FAFC;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .home-link-btn:hover {
+            background: var(--green-tint);
+            border-color: #86EFAC;
+            color: var(--green-dark);
+        }
+
+        /* Main Card */
+        .complaint-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid rgba(22, 163, 74, 0.14);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .card-header-band {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-primary) 100%);
+            padding: 24px 24px 22px;
+            color: #FFFFFF;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .progress-track {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .progress-segment {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .progress-segment.active,
+        .progress-segment.done {
+            background: #86EFAC;
+        }
+
+        .heading-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-header-band h1 {
+            font-size: 1.52rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .required-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #B91C1C;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .header-subtitle {
+            margin-top: 6px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--green-light);
+            line-height: 1.45;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* Mandatory Notice Box */
+        .mandatory-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 15px;
+            border-radius: 14px;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            color: var(--amber-text);
+            font-size: 0.84rem;
+            font-weight: 600;
+            line-height: 1.45;
+            margin-bottom: 20px;
+        }
+
+        /* Feedback Status Banners */
+        .status-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            line-height: 1.45;
+            margin-bottom: 18px;
+        }
+
+        .status-banner.visible {
+            display: flex;
+        }
+
+        .status-banner.error {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger);
+        }
+
+        .status-banner.success {
+            background: var(--green-tint);
+            border: 1px solid #86EFAC;
+            color: var(--green-dark);
+        }
+
+        .status-banner.uploading {
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            color: var(--green-dark);
+        }
+
+        .retry-btn {
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--danger);
+            background: #FFFFFF;
+            color: var(--danger);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .retry-btn:hover {
+            background: #FEE2E2;
+        }
+
+        /* Upload Options Grid */
+        .upload-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .upload-option-btn {
+            background: var(--green-tint);
+            border: 1.8px dashed #86EFAC;
+            border-radius: 18px;
+            padding: 22px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .upload-option-btn:hover {
+            background: var(--green-light);
+            border-color: var(--green-primary);
+            transform: translateY(-2px);
+        }
+
+        .option-icon-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            color: var(--green-primary);
+            border: 1px solid #BBF7D0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .option-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--green-dark);
+        }
+
+        .option-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .format-hint {
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-subtle);
+            margin-bottom: 8px;
+        }
+
+        /* Image Preview Panel */
+        .preview-card {
+            display: none;
+            border: 1.5px solid #BBF7D0;
+            background: #F8FAFC;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .preview-card.visible {
+            display: block;
+        }
+
+        .preview-image-frame {
+            background: #FFFFFF;
+            padding: 12px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-image-frame img {
+            max-width: 100%;
+            max-height: 320px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .preview-meta-bar {
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #FFFFFF;
+        }
+
+        .file-info-block {
+            min-width: 0;
+        }
+
+        .file-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: break-all;
+        }
+
+        .file-size {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-subtle);
+            margin-top: 2px;
+        }
+
+        .preview-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-replace,
+        .btn-remove {
+            height: 38px;
+            padding: 0 13px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-replace {
+            border: 1px solid #86EFAC;
+            background: var(--green-tint);
+            color: var(--green-dark);
+        }
+
+        .btn-replace:hover {
+            background: var(--green-light);
+        }
+
+        .btn-remove {
+            border: 1px solid var(--danger-border);
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .btn-remove:hover {
+            background: #FEE2E2;
+        }
+
+        /* Bottom Actions */
+        .actions-footer {
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .btn-back {
+            height: 50px;
+            padding: 0 22px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-soft);
+            background: #FFFFFF;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            background: #F1F5F9;
+            color: var(--text-main);
+        }
+
+        .btn-next {
+            flex: 1;
+            max-width: 240px;
+            height: 50px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-hover) 100%);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 20px -6px rgba(22, 163, 74, 0.36);
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .btn-next:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--green-hover) 0%, var(--green-dark) 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn-next:disabled {
+            background: #CBD5E1;
+            color: #64748B;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .spinner {
+            width: 17px;
+            height: 17px;
+            border: 2.5px solid rgba(22, 163, 74, 0.25);
+            border-top-color: var(--green-primary);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Camera Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .camera-modal-card {
+            width: 100%;
+            max-width: 480px;
+            background: #FFFFFF;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        }
+
+        .camera-modal-top {
+            padding: 14px 18px;
+            background: var(--green-dark);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .camera-modal-top h2 {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .camera-close-btn {
+            border: none;
+            background: rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .camera-video-wrap {
+            background: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-height: 360px;
+        }
+
+        .camera-video-wrap video {
+            width: 100%;
+            max-height: 360px;
+            object-fit: contain;
+        }
+
+        .camera-modal-footer {
+            padding: 14px 18px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            background: #FFFFFF;
+        }
+
+        .btn-capture {
+            flex: 1;
+            height: 46px;
+            border: none;
+            border-radius: 12px;
+            background: var(--green-primary);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-capture:hover {
+            background: var(--green-hover);
+        }
+
+        @media (max-width: 580px) {
+            .page-wrap { padding: 14px 12px 28px; }
+            .card-header-band { padding: 20px 18px; }
+            .card-body { padding: 18px; }
+            .upload-options-grid { grid-template-columns: 1fr; }
+            .actions-footer { flex-direction: column-reverse; }
+            .btn-back, .btn-next { width: 100%; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <header class="top-nav">
+            <div class="brand-cluster">
+                <div class="logo-badge" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 3C11.925 3 7 7.82 7 13.765C7 21.15 16.58 31.42 17.34 32.22C17.7 32.6 18.3 32.6 18.66 32.22C19.42 31.42 29 21.15 29 13.765C29 7.82 24.075 3 18 3Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+                        <path d="M12.5 21V13.5L16.2 11.2V21H12.5Z" fill="#14532D"/>
+                        <path d="M16.2 21V9.5L20 11.5V21H16.2Z" fill="#16A34A"/>
+                        <path d="M20 21V14.2L23.5 14.2V21H20Z" fill="#14532D"/>
+                        <rect x="11" y="20.6" width="14" height="1.8" rx="0.9" fill="#14532D"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">SANKET</div>
+                    <div class="brand-sub">Your City, Your Voice.</div>
+                </div>
+            </div>
+
+            <a href="index.html" class="home-link-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Citizen Home</span>
+            </a>
+        </header>
+
+        <main class="complaint-card">
+            <div class="card-header-band">
+                <div class="step-badge">Step 2 of 4 &ndash; Photo Evidence</div>
+                <div class="progress-track" aria-hidden="true">
+                    <div class="progress-segment done"></div>
+                    <div class="progress-segment active"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                </div>
+                <div class="heading-row">
+                    <h1>Upload Photo Evidence</h1>
+                    <span class="required-pill">Required</span>
+                </div>
+                <p class="header-subtitle">Please upload a photograph of the municipal problem you are reporting.</p>
+            </div>
+
+            <div class="card-body">
+                <!-- Mandatory Requirement Banner -->
+                <div class="mandatory-notice" role="note">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span>Photo evidence is mandatory to submit a complaint. Please capture a photo or choose one from your gallery.</span>
+                </div>
+
+                <!-- Upload Status / Error Banner -->
+                <div id="upload-status-banner" class="status-banner" role="alert" aria-live="polite">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span id="upload-spinner" class="spinner" style="display:none;" aria-hidden="true"></span>
+                        <span id="upload-status-text"></span>
+                    </div>
+                    <button type="button" id="btn-retry-upload" class="retry-btn" style="display:none;">Retry Upload</button>
+                </div>
+
+                <!-- Two Photo Upload Options (Hidden once a photo is uploaded unless replacing) -->
+                <div id="upload-chooser-section">
+                    <div class="upload-options-grid">
+                        <button type="button" id="btn-take-photo" class="upload-option-btn">
+                            <span class="option-icon-circle" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                    <circle cx="12" cy="13" r="4"></circle>
+                                </svg>
+                            </span>
+                            <span class="option-title">Take a Photo</span>
+                            <span class="option-desc">Open your device camera to capture the issue directly</span>
+                        </button>
+
+                        <button type="button" id="btn-choose-gallery" class="upload-option-btn">
+                            <span class="option-icon-circle" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                            </span>
+                            <span class="option-title">Choose from Gallery</span>
+                            <span class="option-desc">Select an existing photograph from your device</span>
+                        </button>
+                    </div>
+                    <p class="format-hint">Supported formats: JPG, JPEG, PNG, WEBP &bull; Maximum file size: 5 MB &bull; 1 photo required</p>
+                </div>
+
+                <!-- Hidden File Inputs -->
+                <input type="file" id="gallery-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none;">
+                <input type="file" id="camera-fallback-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" capture="environment" style="display:none;">
+
+                <!-- Image Preview Card -->
+                <div id="preview-card" class="preview-card" aria-label="Uploaded photo preview">
+                    <div class="preview-image-frame">
+                        <img id="preview-img" src="" alt="Preview of municipal issue photograph">
+                    </div>
+                    <div class="preview-meta-bar">
+                        <div class="file-info-block">
+                            <div id="preview-filename" class="file-name">evidence.jpg</div>
+                            <div id="preview-filesize" class="file-size">0 KB</div>
+                        </div>
+                        <div class="preview-actions">
+                            <button type="button" id="btn-replace-photo" class="btn-replace">Replace Photo</button>
+                            <button type="button" id="btn-remove-photo" class="btn-remove">Remove Photo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Footer (No Skip Button) -->
+                <div class="actions-footer">
+                    <a href="file-complaint.html" id="btn-back" class="btn-back">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>Back</span>
+                    </a>
+
+                    <button type="button" id="btn-next" class="btn-next" disabled>
+                        <span>Next</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Live Camera Capture Modal (Permission requested only when user clicks Take a Photo) -->
+    <div id="camera-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="camera-modal-title">
+        <div class="camera-modal-card">
+            <div class="camera-modal-top">
+                <h2 id="camera-modal-title">Capture Problem Photo</h2>
+                <button type="button" id="btn-close-camera" class="camera-close-btn" aria-label="Close camera">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="camera-video-wrap">
+                <video id="camera-video" autoplay playsinline></video>
+            </div>
+            <div class="camera-modal-footer">
+                <button type="button" id="btn-capture-snap" class="btn-capture">Capture Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const DRAFT_KEY = "sanket_complaint_draft";
+            const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+            const ALLOWED_MIMES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
+            const ALLOWED_EXTS = [".jpg", ".jpeg", ".png", ".webp"];
+            const MANDATORY_PHOTO_ERR = "Photo evidence is required. Please upload a photograph to continue.";
+
+            const statusBanner = document.getElementById("upload-status-banner");
+            const statusSpinner = document.getElementById("upload-spinner");
+            const statusText = document.getElementById("upload-status-text");
+            const retryBtn = document.getElementById("btn-retry-upload");
+
+            const chooserSection = document.getElementById("upload-chooser-section");
+            const galleryInput = document.getElementById("gallery-input");
+            const cameraFallbackInput = document.getElementById("camera-fallback-input");
+            const takePhotoBtn = document.getElementById("btn-take-photo");
+            const chooseGalleryBtn = document.getElementById("btn-choose-gallery");
+
+            const previewCard = document.getElementById("preview-card");
+            const previewImg = document.getElementById("preview-img");
+            const previewFilename = document.getElementById("preview-filename");
+            const previewFilesize = document.getElementById("preview-filesize");
+            const replaceBtn = document.getElementById("btn-replace-photo");
+            const removeBtn = document.getElementById("btn-remove-photo");
+            const nextBtn = document.getElementById("btn-next");
+
+            const cameraModal = document.getElementById("camera-modal");
+            const cameraVideo = document.getElementById("camera-video");
+            const closeCameraBtn = document.getElementById("btn-close-camera");
+            const captureSnapBtn = document.getElementById("btn-capture-snap");
+
+            let cameraStream = null;
+            let isUploading = false;
+            let pendingBase64 = "";
+            let pendingFilename = "";
+            let uploadedPhotoUrl = "";
+
+            function readDraft() {
+                try {
+                    const raw = sessionStorage.getItem(DRAFT_KEY);
+                    return raw ? JSON.parse(raw) : {};
+                } catch (_) {
+                    return {};
+                }
+            }
+
+            function saveDraft(updates) {
+                const draft = readDraft();
+                const merged = Object.assign({}, draft, updates);
+                sessionStorage.setItem(DRAFT_KEY, JSON.stringify(merged));
+                return merged;
+            }
+
+            function showStatus(type, message, showRetry) {
+                statusBanner.className = `status-banner visible ${type}`;
+                statusSpinner.style.display = type === "uploading" ? "inline-block" : "none";
+                statusText.textContent = message;
+                retryBtn.style.display = showRetry ? "inline-block" : "none";
+            }
+
+            function clearStatus() {
+                statusBanner.className = "status-banner";
+                statusSpinner.style.display = "none";
+                statusText.textContent = "";
+                retryBtn.style.display = "none";
+            }
+
+            function formatBytes(bytes) {
+                if (!bytes || bytes <= 0) return "Uploaded image";
+                if (bytes < 1024) return `${bytes} B`;
+                if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+                return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+            }
+
+            function validateSelectedFile(file) {
+                if (!file) {
+                    return MANDATORY_PHOTO_ERR;
+                }
+                const lowerName = (file.name || "").toLowerCase();
+                const validExt = ALLOWED_EXTS.some(function (ext) { return lowerName.endsWith(ext); });
+                const validMime = file.type ? ALLOWED_MIMES.has(file.type.toLowerCase()) : false;
+
+                if (!validExt && !validMime) {
+                    return "Invalid file format. Please select a JPG, JPEG, PNG, or WEBP image.";
+                }
+                if (file.type && !validMime) {
+                    return "Unsupported image type. Only JPG, JPEG, PNG, and WEBP images are accepted.";
+                }
+                if (file.size <= 0) {
+                    return "Selected image file appears empty. Please choose another photograph.";
+                }
+                if (file.size > MAX_SIZE_BYTES) {
+                    return `File is too large (${formatBytes(file.size)}). Maximum allowed photo size is 5 MB.`;
+                }
+                return "";
+            }
+
+            async function uploadBase64Photo(dataUrl, filename, sizeBytes) {
+                if (isUploading) return;
+                isUploading = true;
+                uploadedPhotoUrl = "";
+                nextBtn.disabled = true;
+                pendingBase64 = dataUrl;
+                pendingFilename = filename;
+
+                showStatus("uploading", "Uploading photo evidence...", false);
+
+                try {
+                    const res = await fetch("/api/upload-photo", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "same-origin",
+                        body: JSON.stringify({
+                            image_base64: dataUrl,
+                            filename: filename
+                        })
+                    });
+
+                    if (res.status === 401 || res.status === 403) {
+                        window.location.href = "/login";
+                        return;
+                    }
+
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.detail || "Photo upload failed. Please try again.");
+                    }
+
+                    uploadedPhotoUrl = data.url;
+                    saveDraft({
+                        photo_url: data.url,
+                        photo_filename: filename,
+                        photo_size_bytes: data.size_bytes || sizeBytes,
+                        step: 2
+                    });
+
+                    previewImg.src = dataUrl;
+                    previewFilename.textContent = filename;
+                    previewFilesize.textContent = formatBytes(data.size_bytes || sizeBytes);
+                    chooserSection.style.display = "none";
+                    previewCard.classList.add("visible");
+                    nextBtn.disabled = false;
+                    showStatus("success", "Photo uploaded successfully!", false);
+                } catch (err) {
+                    uploadedPhotoUrl = "";
+                    nextBtn.disabled = true;
+                    showStatus("error", err.message || "Unable to upload photo.", true);
+                } finally {
+                    isUploading = false;
+                }
+            }
+
+            function processChosenFile(file) {
+                if (!file) return;
+                clearStatus();
+
+                const errMsg = validateSelectedFile(file);
+                if (errMsg) {
+                    uploadedPhotoUrl = "";
+                    nextBtn.disabled = true;
+                    showStatus("error", errMsg, false);
+                    return;
+                }
+
+                // Show instant local preview metadata while converting to Base64
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    const dataUrl = ev.target && ev.target.result ? String(ev.target.result) : "";
+                    if (!dataUrl) {
+                        showStatus("error", "Could not read the selected image file.", false);
+                        return;
+                    }
+                    previewImg.src = dataUrl;
+                    previewFilename.textContent = file.name;
+                    previewFilesize.textContent = formatBytes(file.size);
+                    chooserSection.style.display = "none";
+                    previewCard.classList.add("visible");
+                    uploadBase64Photo(dataUrl, file.name, file.size);
+                };
+                reader.onerror = function () {
+                    showStatus("error", "Failed to read selected file. Please choose another photograph.", false);
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function stopCameraStream() {
+                if (cameraStream) {
+                    cameraStream.getTracks().forEach(function (t) { t.stop(); });
+                    cameraStream = null;
+                }
+                cameraVideo.srcObject = null;
+                cameraModal.classList.remove("open");
+            }
+
+            // Camera option: requests camera permission ONLY when clicked
+            takePhotoBtn.addEventListener("click", async function () {
+                clearStatus();
+                if (window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                    try {
+                        cameraStream = await navigator.mediaDevices.getUserMedia({
+                            video: { facingMode: { ideal: "environment" } },
+                            audio: false
+                        });
+                        cameraVideo.srcObject = cameraStream;
+                        cameraModal.classList.add("open");
+                        return;
+                    } catch (_) {
+                        // Fall back smoothly to native mobile camera file capture if stream blocked/denied
+                    }
+                }
+                cameraFallbackInput.value = "";
+                cameraFallbackInput.click();
+            });
+
+            closeCameraBtn.addEventListener("click", stopCameraStream);
+            cameraModal.addEventListener("click", function (e) {
+                if (e.target === cameraModal) stopCameraStream();
+            });
+
+            captureSnapBtn.addEventListener("click", function () {
+                if (!cameraVideo.videoWidth || !cameraVideo.videoHeight) return;
+                const canvas = document.createElement("canvas");
+                canvas.width = cameraVideo.videoWidth;
+                canvas.height = cameraVideo.videoHeight;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(cameraVideo, 0, 0, canvas.width, canvas.height);
+                stopCameraStream();
+
+                canvas.toBlob(function (blob) {
+                    if (!blob) return;
+                    const capturedFile = new File([blob], `camera_evidence_${Date.now()}.jpg`, { type: "image/jpeg" });
+                    processChosenFile(capturedFile);
+                }, "image/jpeg", 0.9);
+            });
+
+            chooseGalleryBtn.addEventListener("click", function () {
+                galleryInput.value = "";
+                galleryInput.click();
+            });
+
+            replaceBtn.addEventListener("click", function () {
+                galleryInput.value = "";
+                galleryInput.click();
+            });
+
+            galleryInput.addEventListener("change", function () {
+                if (galleryInput.files && galleryInput.files[0]) {
+                    processChosenFile(galleryInput.files[0]);
+                }
+            });
+
+            cameraFallbackInput.addEventListener("change", function () {
+                if (cameraFallbackInput.files && cameraFallbackInput.files[0]) {
+                    processChosenFile(cameraFallbackInput.files[0]);
+                }
+            });
+
+            retryBtn.addEventListener("click", function () {
+                if (pendingBase64 && pendingFilename) {
+                    uploadBase64Photo(pendingBase64, pendingFilename, 0);
+                }
+            });
+
+            removeBtn.addEventListener("click", async function () {
+                uploadedPhotoUrl = "";
+                pendingBase64 = "";
+                pendingFilename = "";
+                nextBtn.disabled = true;
+                previewImg.src = "";
+                previewCard.classList.remove("visible");
+                chooserSection.style.display = "block";
+                clearStatus();
+
+                saveDraft({
+                    photo_url: "",
+                    photo_filename: "",
+                    photo_size_bytes: 0
+                });
+
+                try {
+                    await fetch("/api/upload-photo", {
+                        method: "DELETE",
+                        credentials: "same-origin"
+                    });
+                } catch (_) {
+                    // Local draft already cleared
+                }
+            });
+
+            nextBtn.addEventListener("click", function () {
+                if (!uploadedPhotoUrl) {
+                    showStatus("error", MANDATORY_PHOTO_ERR, false);
+                    nextBtn.disabled = true;
+                    return;
+                }
+                saveDraft({ photo_url: uploadedPhotoUrl, step: 2 });
+                window.location.href = "file-complaint-step3.html";
+            });
+
+            // Initialize: Verify Citizen authentication, Step 1 draft presence, and server photo status
+            async function initStep2() {
+                const draft = readDraft();
+                if (!draft || typeof draft.raw_text !== "string" || draft.raw_text.trim().length < 20) {
+                    window.location.href = "file-complaint.html";
+                    return;
+                }
+
+                try {
+                    const meRes = await fetch("/api/citizen/me", { credentials: "same-origin" });
+                    if (!meRes.ok) {
+                        window.location.href = "/login";
+                        return;
+                    }
+                    const meData = await meRes.json();
+                    if (!meData.user || meData.user.role !== "Citizen") {
+                        window.location.href = "/login";
+                        return;
+                    }
+
+                    const statusRes = await fetch("/api/citizen/photo-status", { credentials: "same-origin" });
+                    if (statusRes.ok) {
+                        const pData = await statusRes.json();
+                        if (pData.has_photo && pData.photo_url) {
+                            uploadedPhotoUrl = pData.photo_url;
+                            previewImg.src = pData.photo_url;
+                            previewFilename.textContent = draft.photo_filename || "uploaded_evidence.jpg";
+                            previewFilesize.textContent = formatBytes(draft.photo_size_bytes || 0);
+                            chooserSection.style.display = "none";
+                            previewCard.classList.add("visible");
+                            nextBtn.disabled = false;
+                            showStatus("success", "Photo uploaded successfully!", false);
+                        }
+                    }
+                } catch (_) {
+                    window.location.href = "/login";
+                }
+            }
+
+            initStep2();
+        })();
+    </script>
+</body>
+</html>

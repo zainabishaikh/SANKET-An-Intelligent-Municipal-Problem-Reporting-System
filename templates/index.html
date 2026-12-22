@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#16A34A">
+    <title>SANKET – Citizen Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #16A34A;
+            --green-hover: #15803D;
+            --green-dark: #14532D;
+            --green-light: #DCFCE7;
+            --green-tint: #F0FDF4;
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-subtle: #64748B;
+            --border-soft: #E2E8F0;
+            --shadow-sm: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+            --shadow-card: 0 14px 32px -12px rgba(20, 83, 45, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 8% 6%, rgba(220, 252, 231, 0.75) 0%, transparent 38%),
+                radial-gradient(circle at 92% 90%, rgba(22, 163, 74, 0.07) 0%, transparent 36%);
+        }
+
+        /* Page Shell */
+        .page-wrap {
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 20px 18px 40px;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 14px 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: var(--green-light);
+            border: 1px solid #BBF7D0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--green-dark);
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--green-primary);
+            margin-top: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-soft);
+            background: #F8FAFC;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .profile-trigger:hover {
+            background: var(--green-tint);
+            border-color: #86EFAC;
+        }
+
+        .profile-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--green-primary);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logout-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid #FECACA;
+            background: #FEF2F2;
+            color: #DC2626;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .logout-btn:hover {
+            background: #FEE2E2;
+        }
+
+        /* Citizen Account Dropdown */
+        .account-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 18px;
+            width: 270px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+            padding: 16px;
+            z-index: 100;
+            display: none;
+        }
+
+        .account-menu.open {
+            display: block;
+            animation: fadeIn 0.16s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .account-role-pill {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .account-name {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .account-meta {
+            font-size: 0.79rem;
+            color: var(--text-subtle);
+            margin-top: 3px;
+            word-break: break-word;
+            line-height: 1.45;
+        }
+
+        .account-menu-divider {
+            height: 1px;
+            background: var(--border-soft);
+            margin: 12px 0;
+        }
+
+        .menu-logout-btn {
+            width: 100%;
+            height: 40px;
+            border-radius: 11px;
+            border: none;
+            background: #FEF2F2;
+            color: #DC2626;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .menu-logout-btn:hover {
+            background: #FEE2E2;
+        }
+
+        /* Welcoming Header Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-primary) 100%);
+            border-radius: 24px;
+            padding: 28px 26px;
+            color: #FFFFFF;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner::after {
+            content: "";
+            position: absolute;
+            right: -35px;
+            top: -35px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .welcome-banner h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-banner p {
+            margin-top: 6px;
+            font-size: 0.96rem;
+            color: var(--green-light);
+            font-weight: 500;
+            max-width: 560px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Compact Summary Bar */
+        .summary-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .summary-header h2 {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .stat-tile {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 15px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .stat-tile.highlight {
+            background: var(--green-tint);
+            border-color: #BBF7D0;
+        }
+
+        .stat-value {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.15;
+        }
+
+        .stat-tile.highlight .stat-value {
+            color: var(--green-dark);
+        }
+
+        .stat-label {
+            margin-top: 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .empty-state-note {
+            display: none;
+            margin-top: 14px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: var(--green-tint);
+            border: 1px solid #BBF7D0;
+            color: var(--green-dark);
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .empty-state-note.visible {
+            display: block;
+        }
+
+        /* Three Prominent Navigation Cards */
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 14px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .nav-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 22px;
+            padding: 24px 22px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--green-primary);
+            box-shadow: var(--shadow-card);
+        }
+
+        .card-top-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .alert-count-badge {
+            display: none;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--green-primary);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .alert-count-badge.visible {
+            display: inline-block;
+        }
+
+        .nav-card h3 {
+            font-size: 1.16rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .nav-card p {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 22px;
+        }
+
+        .card-action-btn {
+            width: 100%;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-hover) 100%);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.35);
+            transition: background 0.18s ease, transform 0.15s ease;
+        }
+
+        .card-action-btn:hover {
+            background: linear-gradient(135deg, var(--green-hover) 0%, var(--green-dark) 100%);
+        }
+
+        /* Responsive Tablet & Mobile */
+        @media (max-width: 900px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 620px) {
+            .page-wrap {
+                padding: 14px 14px 32px;
+            }
+            .top-nav {
+                padding: 12px 14px;
+                border-radius: 16px;
+            }
+            .profile-name-inline {
+                display: none;
+            }
+            .welcome-banner {
+                padding: 22px 18px;
+                border-radius: 20px;
+            }
+            .welcome-banner h1 {
+                font-size: 1.4rem;
+            }
+            .summary-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            .stat-tile {
+                padding: 12px 8px;
+            }
+            .stat-value {
+                font-size: 1.38rem;
+            }
+            .stat-label {
+                font-size: 0.72rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <!-- Header Bar -->
+        <header class="top-nav">
+            <div class="brand-cluster">
+                <div class="logo-badge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 3C11.925 3 7 7.82 7 13.765C7 21.15 16.58 31.42 17.34 32.22C17.7 32.6 18.3 32.6 18.66 32.22C19.42 31.42 29 21.15 29 13.765C29 7.82 24.075 3 18 3Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+                        <path d="M12.5 21V13.5L16.2 11.2V21H12.5Z" fill="#14532D"/>
+                        <path d="M16.2 21V9.5L20 11.5V21H16.2Z" fill="#16A34A"/>
+                        <path d="M20 21V14.2L23.5 14.2V21H20Z" fill="#14532D"/>
+                        <rect x="11" y="20.6" width="14" height="1.8" rx="0.9" fill="#14532D"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">SANKET</div>
+                    <div class="brand-sub">Your City, Your Voice.</div>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <button type="button" id="profile-menu-btn" class="profile-trigger" aria-expanded="false" aria-controls="account-dropdown" aria-label="Citizen account menu">
+                    <span class="profile-avatar" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                    <span id="nav-citizen-name" class="profile-name-inline">Citizen Account</span>
+                </button>
+
+                <button type="button" id="btn-logout" class="logout-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+
+            <!-- Profile Dropdown Menu -->
+            <div id="account-dropdown" class="account-menu" role="menu">
+                <span class="account-role-pill">Citizen Account</span>
+                <div id="menu-citizen-name" class="account-name">Citizen</div>
+                <div id="menu-citizen-details" class="account-meta">Loading account details...</div>
+                <div class="account-menu-divider"></div>
+                <button type="button" id="btn-menu-logout" class="menu-logout-btn">Sign Out</button>
+            </div>
+        </header>
+
+        <!-- Welcome Header -->
+        <section class="welcome-banner">
+            <h1>Welcome back, Citizen!</h1>
+            <p>Help make your city better by reporting local issues.</p>
+        </section>
+
+        <!-- Dynamic Complaint Summary -->
+        <section class="summary-section" aria-label="Complaint Summary">
+            <div class="summary-header">
+                <h2>Your Grievance Summary</h2>
+            </div>
+            <div class="summary-grid">
+                <div class="stat-tile">
+                    <div id="stat-total" class="stat-value">0</div>
+                    <div class="stat-label">Total Submitted</div>
+                </div>
+                <div class="stat-tile highlight">
+                    <div id="stat-progress" class="stat-value">0</div>
+                    <div class="stat-label">In Progress</div>
+                </div>
+                <div class="stat-tile">
+                    <div id="stat-resolved" class="stat-value">0</div>
+                    <div class="stat-label">Resolved</div>
+                </div>
+            </div>
+            <div id="empty-summary-msg" class="empty-state-note">
+                No complaints submitted yet. Choose "Report an Issue" below to report potholes, water leaks, garbage, or streetlight problems in your area.
+            </div>
+        </section>
+
+        <!-- Main Navigation Cards -->
+        <main>
+            <h2 class="section-title">Quick Actions</h2>
+            <div class="cards-grid">
+                <!-- Card 1: File Complaint -->
+                <article class="nav-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3>File a Complaint</h3>
+                        <p>Report municipal problems in your area with details, photos, and location.</p>
+                    </div>
+                    <a href="file-complaint.html" class="card-action-btn">
+                        <span>Report an Issue</span>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </article>
+
+                <!-- Card 2: Track Progress -->
+                <article class="nav-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3>Track Progress</h3>
+                        <p>Check the status of your submitted complaints and follow their progress.</p>
+                    </div>
+                    <a href="track_progress.html" class="card-action-btn">
+                        <span>Track Complaints</span>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </article>
+
+                <!-- Card 3: Alerts -->
+                <article class="nav-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="card-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                </svg>
+                            </div>
+                            <span id="alerts-badge" class="alert-count-badge"></span>
+                        </div>
+                        <h3>Alerts &amp; Notifications</h3>
+                        <p>Stay updated about complaint status changes and important municipal announcements.</p>
+                    </div>
+                    <a href="alerts.html" class="card-action-btn">
+                        <span>View Alerts</span>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </article>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const profileBtn = document.getElementById("profile-menu-btn");
+            const accountMenu = document.getElementById("account-dropdown");
+            const navCitizenName = document.getElementById("nav-citizen-name");
+            const menuCitizenName = document.getElementById("menu-citizen-name");
+            const menuCitizenDetails = document.getElementById("menu-citizen-details");
+            const statTotal = document.getElementById("stat-total");
+            const statProgress = document.getElementById("stat-progress");
+            const statResolved = document.getElementById("stat-resolved");
+            const emptySummaryMsg = document.getElementById("empty-summary-msg");
+            const alertsBadge = document.getElementById("alerts-badge");
+
+            function clearCitizenClientSession() {
+                sessionStorage.removeItem("sanket_citizen_user");
+                localStorage.removeItem("sanket_citizen_user");
+            }
+
+            async function performLogout() {
+                try {
+                    await fetch("/api/logout", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ role: "Citizen" })
+                    });
+                } finally {
+                    clearCitizenClientSession();
+                    window.location.href = "/login";
+                }
+            }
+
+            async function loadCitizenHomeData() {
+                try {
+                    const res = await fetch("/api/citizen/summary");
+                    if (!res.ok) {
+                        clearCitizenClientSession();
+                        window.location.href = "/login";
+                        return;
+                    }
+
+                    const data = await res.json();
+                    const user = data.user;
+                    if (!user || user.role !== "Citizen") {
+                        clearCitizenClientSession();
+                        window.location.href = "/login";
+                        return;
+                    }
+
+                    navCitizenName.textContent = user.name;
+                    menuCitizenName.textContent = user.name;
+                    menuCitizenDetails.textContent = `@${user.username} • ${user.phone} • ${user.email}`;
+
+                    const summary = data.summary || { total: 0, in_progress: 0, resolved: 0, unread_alerts: 0 };
+                    statTotal.textContent = String(summary.total);
+                    statProgress.textContent = String(summary.in_progress);
+                    statResolved.textContent = String(summary.resolved);
+
+                    if (summary.total === 0) {
+                        emptySummaryMsg.classList.add("visible");
+                    } else {
+                        emptySummaryMsg.classList.remove("visible");
+                    }
+
+                    if (summary.unread_alerts > 0) {
+                        alertsBadge.textContent = `${summary.unread_alerts} New`;
+                        alertsBadge.classList.add("visible");
+                    } else {
+                        alertsBadge.classList.remove("visible");
+                    }
+                } catch (_) {
+                    window.location.href = "/login";
+                }
+            }
+
+            profileBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                const willOpen = !accountMenu.classList.contains("open");
+                accountMenu.classList.toggle("open", willOpen);
+                profileBtn.setAttribute("aria-expanded", String(willOpen));
+            });
+
+            document.addEventListener("click", function (e) {
+                if (!accountMenu.contains(e.target) && !profileBtn.contains(e.target)) {
+                    accountMenu.classList.remove("open");
+                    profileBtn.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            document.getElementById("btn-logout").addEventListener("click", performLogout);
+            document.getElementById("btn-menu-logout").addEventListener("click", performLogout);
+
+            loadCitizenHomeData();
+        })();
+    </script>
+</body>
+</html>
